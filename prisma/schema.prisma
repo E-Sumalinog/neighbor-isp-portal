@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ClientStatus {
+  ACTIVE
+  PAST_DUE
+  SUSPENDED
+  TERMINATED
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PAST_DUE
+  PENDING_VERIFICATION
+  PAID
+  VOID
+}
+
+enum JobAction {
+  PROVISION_PPPOE
+  SUSPEND_CLIENT
+  RESTORE_CLIENT
+  UPDATE_SPEED
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model Plan {
+  id            String   @id @default(cuid())
+  name          String
+  downloadMbps  Int
+  uploadMbps    Int
+  routerProfile String
+  monthlyPrice  Decimal  @db.Decimal(10, 2)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  clients       Client[]
+}
+
+model Client {
+  id              String       @id @default(cuid())
+  accountNumber   String       @unique
+  fullName        String
+  phone           String?
+  telegramChatId  String?
+  address         String?
+  pppoeUsername   String       @unique
+  pppoePassword   String
+  routerMac       String?
+  billingDay      Int          @default(1)
+  gracePeriodDays Int          @default(7)
+  status          ClientStatus @default(ACTIVE)
+  isOnline        Boolean      @default(false)
+  lastSeenAt      DateTime?
+  planId          String
+  plan            Plan         @relation(fields: [planId], references: [id])
+  invoices        Invoice[]
+  routerJobs      RouterJob[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model Invoice {
+  id               String        @id @default(cuid())
+  invoiceNumber    String        @unique
+  clientId         String
+  client           Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  billingMonth     String
+  amount           Decimal       @db.Decimal(10, 2)
+  dueDate          DateTime
+  status           InvoiceStatus @default(UNPAID)
+  reminder7dSent   Boolean       @default(false)
+  dueTodaySent     Boolean       @default(false)
+  cutoffNoticeSent Boolean       @default(false)
+  paidAt           DateTime?
+  paymentMethod    String?
+  referenceNo      String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@unique([clientId, billingMonth])
+}
+
+model RouterJob {
+  id           String    @id @default(cuid())
+  clientId     String
+  client       Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  action       JobAction
+  payload      Json?
+  status       JobStatus @default(PENDING)
+  attempts     Int       @default(0)
+  errorMessage String?
+  processedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model WanStatus {
+  id        String   @id @default(cuid())
+  ispName   String   @unique
+  interface String
+  isUp      Boolean  @default(true)
+  latencyMs Int?
+  rxMbps    Float?
+  txMbps    Float?
+  checkedAt DateTime @default(now())
+}
