@@ -202,11 +202,22 @@ const SUBSCRIBERS: SeedRow[] = [
 ];
 
 async function main() {
+  const organization = await prisma.organization.upsert({
+    where: { slug: "neighbor-isp" },
+    update: {},
+    create: {
+      id: "neighbor-isp-default",
+      name: "Neighbor ISP",
+      slug: "neighbor-isp",
+    },
+  });
+
   const defaultPlan = await prisma.plan.upsert({
     where: { id: "plan-default" },
     update: {},
     create: {
       id: "plan-default",
+      organizationId: organization.id,
       name: "Standard Subscriber Plan",
       downloadMbps: 0,
       uploadMbps: 0,
@@ -218,7 +229,12 @@ async function main() {
   for (let i = 0; i < SUBSCRIBERS.length; i++) {
     const row = SUBSCRIBERS[i];
     const client = await prisma.client.upsert({
-      where: { accountNumber: row.accountNumber },
+      where: {
+        organizationId_accountNumber: {
+          organizationId: organization.id,
+          accountNumber: row.accountNumber,
+        },
+      },
       update: {
         fullName: row.fullName,
         phone: row.phone,
@@ -228,6 +244,7 @@ async function main() {
         planId: defaultPlan.id,
       },
       create: {
+        organizationId: organization.id,
         accountNumber: row.accountNumber,
         fullName: row.fullName,
         phone: row.phone,
@@ -261,6 +278,7 @@ async function main() {
         paidAt: row.paidAt ? new Date(row.paidAt) : null,
       },
       create: {
+        organizationId: organization.id,
         invoiceNumber: `INV-${ym}-${seq}`,
         clientId: client.id,
         billingMonth: row.billingMonth,

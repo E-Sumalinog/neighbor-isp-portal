@@ -8,9 +8,14 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Organization'
+export type * from './models/TenantUser'
 export type * from './models/Plan'
 export type * from './models/Client'
 export type * from './models/Invoice'
+export type * from './models/PaymentAttempt'
 export type * from './models/RouterJob'
 export type * from './models/WanStatus'
+export type * from './models/AuditLog'
+export type * from './models/NotificationOutbox'
 export type * from './commonInputTypes'

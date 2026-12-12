@@ -40,6 +40,7 @@ export type WanStatusSumAggregateOutputType = {
 
 export type WanStatusMinAggregateOutputType = {
   id: string | null
+  organizationId: string | null
   ispName: string | null
   interface: string | null
   isUp: boolean | null
@@ -51,6 +52,7 @@ export type WanStatusMinAggregateOutputType = {
 
 export type WanStatusMaxAggregateOutputType = {
   id: string | null
+  organizationId: string | null
   ispName: string | null
   interface: string | null
   isUp: boolean | null
@@ -62,6 +64,7 @@ export type WanStatusMaxAggregateOutputType = {
 
 export type WanStatusCountAggregateOutputType = {
   id: number
+  organizationId: number
   ispName: number
   interface: number
   isUp: number
@@ -87,6 +90,7 @@ export type WanStatusSumAggregateInputType = {
 
 export type WanStatusMinAggregateInputType = {
   id?: true
+  organizationId?: true
   ispName?: true
   interface?: true
   isUp?: true
@@ -98,6 +102,7 @@ export type WanStatusMinAggregateInputType = {
 
 export type WanStatusMaxAggregateInputType = {
   id?: true
+  organizationId?: true
   ispName?: true
   interface?: true
   isUp?: true
@@ -109,6 +114,7 @@ export type WanStatusMaxAggregateInputType = {
 
 export type WanStatusCountAggregateInputType = {
   id?: true
+  organizationId?: true
   ispName?: true
   interface?: true
   isUp?: true
@@ -207,6 +213,7 @@ export type WanStatusGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 
 export type WanStatusGroupByOutputType = {
   id: string
+  organizationId: string
   ispName: string
   interface: string
   isUp: boolean
@@ -241,6 +248,7 @@ export type WanStatusWhereInput = {
   OR?: Prisma.WanStatusWhereInput[]
   NOT?: Prisma.WanStatusWhereInput | Prisma.WanStatusWhereInput[]
   id?: Prisma.StringFilter<"WanStatus"> | string
+  organizationId?: Prisma.StringFilter<"WanStatus"> | string
   ispName?: Prisma.StringFilter<"WanStatus"> | string
   interface?: Prisma.StringFilter<"WanStatus"> | string
   isUp?: Prisma.BoolFilter<"WanStatus"> | boolean
@@ -248,10 +256,12 @@ export type WanStatusWhereInput = {
   rxMbps?: Prisma.FloatNullableFilter<"WanStatus"> | number | null
   txMbps?: Prisma.FloatNullableFilter<"WanStatus"> | number | null
   checkedAt?: Prisma.DateTimeFilter<"WanStatus"> | Date | string
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }
 
 export type WanStatusOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   ispName?: Prisma.SortOrder
   interface?: Prisma.SortOrder
   isUp?: Prisma.SortOrder
@@ -259,24 +269,30 @@ export type WanStatusOrderByWithRelationInput = {
   rxMbps?: Prisma.SortOrderInput | Prisma.SortOrder
   txMbps?: Prisma.SortOrderInput | Prisma.SortOrder
   checkedAt?: Prisma.SortOrder
+  organization?: Prisma.OrganizationOrderByWithRelationInput
 }
 
 export type WanStatusWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  ispName?: string
+  organizationId_ispName?: Prisma.WanStatusOrganizationIdIspNameCompoundUniqueInput
+  organizationId_interface?: Prisma.WanStatusOrganizationIdInterfaceCompoundUniqueInput
   AND?: Prisma.WanStatusWhereInput | Prisma.WanStatusWhereInput[]
   OR?: Prisma.WanStatusWhereInput[]
   NOT?: Prisma.WanStatusWhereInput | Prisma.WanStatusWhereInput[]
+  organizationId?: Prisma.StringFilter<"WanStatus"> | string
+  ispName?: Prisma.StringFilter<"WanStatus"> | string
   interface?: Prisma.StringFilter<"WanStatus"> | string
   isUp?: Prisma.BoolFilter<"WanStatus"> | boolean
   latencyMs?: Prisma.IntNullableFilter<"WanStatus"> | number | null
   rxMbps?: Prisma.FloatNullableFilter<"WanStatus"> | number | null
   txMbps?: Prisma.FloatNullableFilter<"WanStatus"> | number | null
   checkedAt?: Prisma.DateTimeFilter<"WanStatus"> | Date | string
-}, "id" | "ispName">
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+}, "id" | "organizationId_ispName" | "organizationId_interface">
 
 export type WanStatusOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   ispName?: Prisma.SortOrder
   interface?: Prisma.SortOrder
   isUp?: Prisma.SortOrder
@@ -296,6 +312,7 @@ export type WanStatusScalarWhereWithAggregatesInput = {
   OR?: Prisma.WanStatusScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WanStatusScalarWhereWithAggregatesInput | Prisma.WanStatusScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"WanStatus"> | string
+  organizationId?: Prisma.StringWithAggregatesFilter<"WanStatus"> | string
   ispName?: Prisma.StringWithAggregatesFilter<"WanStatus"> | string
   interface?: Prisma.StringWithAggregatesFilter<"WanStatus"> | string
   isUp?: Prisma.BoolWithAggregatesFilter<"WanStatus"> | boolean
@@ -314,10 +331,12 @@ export type WanStatusCreateInput = {
   rxMbps?: number | null
   txMbps?: number | null
   checkedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutWanStatusesInput
 }
 
 export type WanStatusUncheckedCreateInput = {
   id?: string
+  organizationId: string
   ispName: string
   interface: string
   isUp?: boolean
@@ -336,10 +355,12 @@ export type WanStatusUpdateInput = {
   rxMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   txMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   checkedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutWanStatusesNestedInput
 }
 
 export type WanStatusUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   ispName?: Prisma.StringFieldUpdateOperationsInput | string
   interface?: Prisma.StringFieldUpdateOperationsInput | string
   isUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -351,6 +372,7 @@ export type WanStatusUncheckedUpdateInput = {
 
 export type WanStatusCreateManyInput = {
   id?: string
+  organizationId: string
   ispName: string
   interface: string
   isUp?: boolean
@@ -373,6 +395,7 @@ export type WanStatusUpdateManyMutationInput = {
 
 export type WanStatusUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   ispName?: Prisma.StringFieldUpdateOperationsInput | string
   interface?: Prisma.StringFieldUpdateOperationsInput | string
   isUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -382,8 +405,29 @@ export type WanStatusUncheckedUpdateManyInput = {
   checkedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type WanStatusListRelationFilter = {
+  every?: Prisma.WanStatusWhereInput
+  some?: Prisma.WanStatusWhereInput
+  none?: Prisma.WanStatusWhereInput
+}
+
+export type WanStatusOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type WanStatusOrganizationIdIspNameCompoundUniqueInput = {
+  organizationId: string
+  ispName: string
+}
+
+export type WanStatusOrganizationIdInterfaceCompoundUniqueInput = {
+  organizationId: string
+  interface: string
+}
+
 export type WanStatusCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   ispName?: Prisma.SortOrder
   interface?: Prisma.SortOrder
   isUp?: Prisma.SortOrder
@@ -401,6 +445,7 @@ export type WanStatusAvgOrderByAggregateInput = {
 
 export type WanStatusMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   ispName?: Prisma.SortOrder
   interface?: Prisma.SortOrder
   isUp?: Prisma.SortOrder
@@ -412,6 +457,7 @@ export type WanStatusMaxOrderByAggregateInput = {
 
 export type WanStatusMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   ispName?: Prisma.SortOrder
   interface?: Prisma.SortOrder
   isUp?: Prisma.SortOrder
@@ -425,6 +471,48 @@ export type WanStatusSumOrderByAggregateInput = {
   latencyMs?: Prisma.SortOrder
   rxMbps?: Prisma.SortOrder
   txMbps?: Prisma.SortOrder
+}
+
+export type WanStatusCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.WanStatusCreateWithoutOrganizationInput, Prisma.WanStatusUncheckedCreateWithoutOrganizationInput> | Prisma.WanStatusCreateWithoutOrganizationInput[] | Prisma.WanStatusUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.WanStatusCreateOrConnectWithoutOrganizationInput | Prisma.WanStatusCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.WanStatusCreateManyOrganizationInputEnvelope
+  connect?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+}
+
+export type WanStatusUncheckedCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.WanStatusCreateWithoutOrganizationInput, Prisma.WanStatusUncheckedCreateWithoutOrganizationInput> | Prisma.WanStatusCreateWithoutOrganizationInput[] | Prisma.WanStatusUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.WanStatusCreateOrConnectWithoutOrganizationInput | Prisma.WanStatusCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.WanStatusCreateManyOrganizationInputEnvelope
+  connect?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+}
+
+export type WanStatusUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.WanStatusCreateWithoutOrganizationInput, Prisma.WanStatusUncheckedCreateWithoutOrganizationInput> | Prisma.WanStatusCreateWithoutOrganizationInput[] | Prisma.WanStatusUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.WanStatusCreateOrConnectWithoutOrganizationInput | Prisma.WanStatusCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.WanStatusUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.WanStatusUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.WanStatusCreateManyOrganizationInputEnvelope
+  set?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  disconnect?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  delete?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  connect?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  update?: Prisma.WanStatusUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.WanStatusUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.WanStatusUpdateManyWithWhereWithoutOrganizationInput | Prisma.WanStatusUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.WanStatusScalarWhereInput | Prisma.WanStatusScalarWhereInput[]
+}
+
+export type WanStatusUncheckedUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.WanStatusCreateWithoutOrganizationInput, Prisma.WanStatusUncheckedCreateWithoutOrganizationInput> | Prisma.WanStatusCreateWithoutOrganizationInput[] | Prisma.WanStatusUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.WanStatusCreateOrConnectWithoutOrganizationInput | Prisma.WanStatusCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.WanStatusUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.WanStatusUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.WanStatusCreateManyOrganizationInputEnvelope
+  set?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  disconnect?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  delete?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  connect?: Prisma.WanStatusWhereUniqueInput | Prisma.WanStatusWhereUniqueInput[]
+  update?: Prisma.WanStatusUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.WanStatusUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.WanStatusUpdateManyWithWhereWithoutOrganizationInput | Prisma.WanStatusUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.WanStatusScalarWhereInput | Prisma.WanStatusScalarWhereInput[]
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -443,10 +531,118 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type WanStatusCreateWithoutOrganizationInput = {
+  id?: string
+  ispName: string
+  interface: string
+  isUp?: boolean
+  latencyMs?: number | null
+  rxMbps?: number | null
+  txMbps?: number | null
+  checkedAt?: Date | string
+}
+
+export type WanStatusUncheckedCreateWithoutOrganizationInput = {
+  id?: string
+  ispName: string
+  interface: string
+  isUp?: boolean
+  latencyMs?: number | null
+  rxMbps?: number | null
+  txMbps?: number | null
+  checkedAt?: Date | string
+}
+
+export type WanStatusCreateOrConnectWithoutOrganizationInput = {
+  where: Prisma.WanStatusWhereUniqueInput
+  create: Prisma.XOR<Prisma.WanStatusCreateWithoutOrganizationInput, Prisma.WanStatusUncheckedCreateWithoutOrganizationInput>
+}
+
+export type WanStatusCreateManyOrganizationInputEnvelope = {
+  data: Prisma.WanStatusCreateManyOrganizationInput | Prisma.WanStatusCreateManyOrganizationInput[]
+  skipDuplicates?: boolean
+}
+
+export type WanStatusUpsertWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.WanStatusWhereUniqueInput
+  update: Prisma.XOR<Prisma.WanStatusUpdateWithoutOrganizationInput, Prisma.WanStatusUncheckedUpdateWithoutOrganizationInput>
+  create: Prisma.XOR<Prisma.WanStatusCreateWithoutOrganizationInput, Prisma.WanStatusUncheckedCreateWithoutOrganizationInput>
+}
+
+export type WanStatusUpdateWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.WanStatusWhereUniqueInput
+  data: Prisma.XOR<Prisma.WanStatusUpdateWithoutOrganizationInput, Prisma.WanStatusUncheckedUpdateWithoutOrganizationInput>
+}
+
+export type WanStatusUpdateManyWithWhereWithoutOrganizationInput = {
+  where: Prisma.WanStatusScalarWhereInput
+  data: Prisma.XOR<Prisma.WanStatusUpdateManyMutationInput, Prisma.WanStatusUncheckedUpdateManyWithoutOrganizationInput>
+}
+
+export type WanStatusScalarWhereInput = {
+  AND?: Prisma.WanStatusScalarWhereInput | Prisma.WanStatusScalarWhereInput[]
+  OR?: Prisma.WanStatusScalarWhereInput[]
+  NOT?: Prisma.WanStatusScalarWhereInput | Prisma.WanStatusScalarWhereInput[]
+  id?: Prisma.StringFilter<"WanStatus"> | string
+  organizationId?: Prisma.StringFilter<"WanStatus"> | string
+  ispName?: Prisma.StringFilter<"WanStatus"> | string
+  interface?: Prisma.StringFilter<"WanStatus"> | string
+  isUp?: Prisma.BoolFilter<"WanStatus"> | boolean
+  latencyMs?: Prisma.IntNullableFilter<"WanStatus"> | number | null
+  rxMbps?: Prisma.FloatNullableFilter<"WanStatus"> | number | null
+  txMbps?: Prisma.FloatNullableFilter<"WanStatus"> | number | null
+  checkedAt?: Prisma.DateTimeFilter<"WanStatus"> | Date | string
+}
+
+export type WanStatusCreateManyOrganizationInput = {
+  id?: string
+  ispName: string
+  interface: string
+  isUp?: boolean
+  latencyMs?: number | null
+  rxMbps?: number | null
+  txMbps?: number | null
+  checkedAt?: Date | string
+}
+
+export type WanStatusUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ispName?: Prisma.StringFieldUpdateOperationsInput | string
+  interface?: Prisma.StringFieldUpdateOperationsInput | string
+  isUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  rxMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  txMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  checkedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type WanStatusUncheckedUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ispName?: Prisma.StringFieldUpdateOperationsInput | string
+  interface?: Prisma.StringFieldUpdateOperationsInput | string
+  isUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  rxMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  txMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  checkedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type WanStatusUncheckedUpdateManyWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ispName?: Prisma.StringFieldUpdateOperationsInput | string
+  interface?: Prisma.StringFieldUpdateOperationsInput | string
+  isUp?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  rxMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  txMbps?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  checkedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type WanStatusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   ispName?: boolean
   interface?: boolean
   isUp?: boolean
@@ -454,10 +650,12 @@ export type WanStatusSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   rxMbps?: boolean
   txMbps?: boolean
   checkedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["wanStatus"]>
 
 export type WanStatusSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   ispName?: boolean
   interface?: boolean
   isUp?: boolean
@@ -465,10 +663,12 @@ export type WanStatusSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   rxMbps?: boolean
   txMbps?: boolean
   checkedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["wanStatus"]>
 
 export type WanStatusSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   ispName?: boolean
   interface?: boolean
   isUp?: boolean
@@ -476,10 +676,12 @@ export type WanStatusSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   rxMbps?: boolean
   txMbps?: boolean
   checkedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["wanStatus"]>
 
 export type WanStatusSelectScalar = {
   id?: boolean
+  organizationId?: boolean
   ispName?: boolean
   interface?: boolean
   isUp?: boolean
@@ -489,13 +691,25 @@ export type WanStatusSelectScalar = {
   checkedAt?: boolean
 }
 
-export type WanStatusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ispName" | "interface" | "isUp" | "latencyMs" | "rxMbps" | "txMbps" | "checkedAt", ExtArgs["result"]["wanStatus"]>
+export type WanStatusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "ispName" | "interface" | "isUp" | "latencyMs" | "rxMbps" | "txMbps" | "checkedAt", ExtArgs["result"]["wanStatus"]>
+export type WanStatusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+}
+export type WanStatusIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+}
+export type WanStatusIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+}
 
 export type $WanStatusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WanStatus"
-  objects: {}
+  objects: {
+    organization: Prisma.$OrganizationPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    organizationId: string
     ispName: string
     interface: string
     isUp: boolean
@@ -897,6 +1111,7 @@ readonly fields: WanStatusFieldRefs;
  */
 export interface Prisma__WanStatusClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -927,6 +1142,7 @@ export interface Prisma__WanStatusClient<T, Null = never, ExtArgs extends runtim
  */
 export interface WanStatusFieldRefs {
   readonly id: Prisma.FieldRef<"WanStatus", 'String'>
+  readonly organizationId: Prisma.FieldRef<"WanStatus", 'String'>
   readonly ispName: Prisma.FieldRef<"WanStatus", 'String'>
   readonly interface: Prisma.FieldRef<"WanStatus", 'String'>
   readonly isUp: Prisma.FieldRef<"WanStatus", 'Boolean'>
@@ -951,6 +1167,10 @@ export type WanStatusFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
+  /**
    * Filter, which WanStatus to fetch.
    */
   where: Prisma.WanStatusWhereUniqueInput
@@ -969,6 +1189,10 @@ export type WanStatusFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
+  /**
    * Filter, which WanStatus to fetch.
    */
   where: Prisma.WanStatusWhereUniqueInput
@@ -986,6 +1210,10 @@ export type WanStatusFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the WanStatus
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
   /**
    * Filter, which WanStatus to fetch.
    */
@@ -1035,6 +1263,10 @@ export type WanStatusFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
+  /**
    * Filter, which WanStatus to fetch.
    */
   where?: Prisma.WanStatusWhereInput
@@ -1082,6 +1314,10 @@ export type WanStatusFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the WanStatus
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
   /**
    * Filter, which WanStatuses to fetch.
    */
@@ -1131,6 +1367,10 @@ export type WanStatusCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
+  /**
    * The data needed to create a WanStatus.
    */
   data: Prisma.XOR<Prisma.WanStatusCreateInput, Prisma.WanStatusUncheckedCreateInput>
@@ -1164,6 +1404,10 @@ export type WanStatusCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.WanStatusCreateManyInput | Prisma.WanStatusCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1178,6 +1422,10 @@ export type WanStatusUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the WanStatus
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
   /**
    * The data needed to update a WanStatus.
    */
@@ -1230,6 +1478,10 @@ export type WanStatusUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many WanStatuses to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1244,6 +1496,10 @@ export type WanStatusUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the WanStatus
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
   /**
    * The filter to search for the WanStatus to update in case it exists.
    */
@@ -1270,6 +1526,10 @@ export type WanStatusDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the WanStatus
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
   /**
    * Filter which WanStatus to delete.
    */
@@ -1302,4 +1562,8 @@ export type WanStatusDefaultArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the WanStatus
    */
   omit?: Prisma.WanStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WanStatusInclude<ExtArgs> | null
 }

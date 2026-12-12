@@ -32,9 +32,12 @@ export function AddSubscriberModal({
   const [accountNumber, setAccountNumber] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [telegramChatId, setTelegramChatId] = useState("");
   const [address, setAddress] = useState("");
   const [pppoeUsername, setPppoeUsername] = useState("");
   const [pppoePassword, setPppoePassword] = useState("changeme123");
+  const [routerMac, setRouterMac] = useState("");
   const [planId, setPlanId] = useState("");
   const [billingDay, setBillingDay] = useState("15");
   const [gracePeriodDays, setGracePeriodDays] = useState("7");
@@ -45,21 +48,27 @@ export function AddSubscriberModal({
 
   useEffect(() => {
     if (!open) return;
-    const defaultPlan = plans[0];
-    setFormError(null);
-    setAccountNumber(suggestedAccountNumber);
-    setFullName("");
-    setPhone("");
-    setAddress("");
-    setPppoeUsername("");
-    setPppoePassword("changeme123");
-    setPlanId(defaultPlan?.id ?? "");
-    setAmount(defaultPlan?.monthlyPrice ?? "0.00");
-    setBillingDay("15");
-    setGracePeriodDays("7");
-    setCreateInitialInvoice(true);
-    setBillingMonth("2026-12");
-    setDueDate("2026-12-30");
+    const timeout = window.setTimeout(() => {
+      const defaultPlan = plans[0];
+      setFormError(null);
+      setAccountNumber(suggestedAccountNumber);
+      setFullName("");
+      setPhone("");
+      setEmail("");
+      setTelegramChatId("");
+      setAddress("");
+      setPppoeUsername("");
+      setPppoePassword("changeme123");
+      setRouterMac("");
+      setPlanId(defaultPlan?.id ?? "");
+      setAmount(defaultPlan?.monthlyPrice ?? "0.00");
+      setBillingDay("15");
+      setGracePeriodDays("7");
+      setCreateInitialInvoice(true);
+      setBillingMonth("2026-12");
+      setDueDate("2026-12-30");
+    }, 0);
+    return () => window.clearTimeout(timeout);
   }, [open, plans, suggestedAccountNumber]);
 
   if (!open) return null;
@@ -98,9 +107,12 @@ export function AddSubscriberModal({
           accountNumber: accountNumber.trim(),
           fullName: fullName.trim(),
           phone: phone.trim() || null,
+          email: email.trim() || null,
+          telegramChatId: telegramChatId.trim() || null,
           address: address.trim() || null,
           pppoeUsername: pppoeUsername.trim(),
           pppoePassword: pppoePassword.trim(),
+          routerMac: routerMac.trim() || null,
           planId,
           billingDay: Number(billingDay) || 15,
           gracePeriodDays: Number(gracePeriodDays) || 7,
@@ -142,7 +154,7 @@ export function AddSubscriberModal({
               Add PPPoE Subscriber
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Creates subscriber account and queues a PROVISION_PPPOE job
+              Creates subscriber account and queues a CREATE_SECRET job
             </p>
           </div>
           <button
@@ -219,6 +231,19 @@ export function AddSubscriberModal({
 
             <div>
               <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Router MAC
+              </label>
+              <input
+                type="text"
+                value={routerMac}
+                onChange={(e) => setRouterMac(e.target.value)}
+                placeholder="Optional device identifier"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Phone Number
               </label>
               <input
@@ -227,6 +252,32 @@ export function AddSubscriberModal({
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="09xxxxxxxxx"
                 className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="subscriber@example.com"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Telegram Chat ID
+              </label>
+              <input
+                type="text"
+                value={telegramChatId}
+                onChange={(e) => setTelegramChatId(e.target.value)}
+                placeholder="Optional notification chat"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-blue-500"
               />
             </div>
 

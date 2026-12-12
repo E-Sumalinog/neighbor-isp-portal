@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { organizationIdFromHeaders } from "@/lib/tenant";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const [wanLinks, sessions] = await Promise.all([
       prisma.wanStatus.findMany({
+        where: { organizationId },
         orderBy: { checkedAt: "desc" },
       }),
       prisma.client.findMany({
+        where: { organizationId },
         select: {
           id: true,
           accountNumber: true,
@@ -16,6 +20,11 @@ export async function GET() {
           status: true,
           isOnline: true,
           lastSeenAt: true,
+          rxMbps: true,
+          txMbps: true,
+          totalRxMb: true,
+          totalTxMb: true,
+          routerIp: true,
           plan: {
             select: {
               name: true,

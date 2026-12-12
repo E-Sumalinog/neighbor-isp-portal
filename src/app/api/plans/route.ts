@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { writeAuditLog } from "@/lib/audit";
+import { organizationIdFromHeaders } from "@/lib/tenant";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const plans = await prisma.plan.findMany({
+      where: { organizationId },
       orderBy: { monthlyPrice: "asc" },
     });
 
@@ -19,6 +23,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const body = await request.json();
     const {
       name,
@@ -37,11 +42,23 @@ export async function POST(request: Request) {
 
     const plan = await prisma.plan.create({
       data: {
+        organizationId,
         name: String(name).trim(),
         downloadMbps: Number(downloadMbps) || 0,
         uploadMbps: Number(uploadMbps) || 0,
         routerProfile: String(routerProfile).trim() || "default",
         monthlyPrice: String(monthlyPrice),
+      },
+    });
+
+    await writeAuditLog({
+      action: "PLAN_CREATED",
+      entityType: "Plan",
+      entityId: plan.id,
+      organizationId,
+      details: {
+        name: plan.name,
+        routerProfile: plan.routerProfile,
       },
     });
 

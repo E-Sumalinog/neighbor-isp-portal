@@ -66,6 +66,7 @@ export type RouterJobCountAggregateOutputType = {
   status: number
   attempts: number
   errorMessage: number
+  result: number
   processedAt: number
   createdAt: number
   updatedAt: number
@@ -113,6 +114,7 @@ export type RouterJobCountAggregateInputType = {
   status?: true
   attempts?: true
   errorMessage?: true
+  result?: true
   processedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -213,6 +215,7 @@ export type RouterJobGroupByOutputType = {
   status: $Enums.JobStatus
   attempts: number
   errorMessage: string | null
+  result: runtime.JsonValue | null
   processedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -249,6 +252,7 @@ export type RouterJobWhereInput = {
   status?: Prisma.EnumJobStatusFilter<"RouterJob"> | $Enums.JobStatus
   attempts?: Prisma.IntFilter<"RouterJob"> | number
   errorMessage?: Prisma.StringNullableFilter<"RouterJob"> | string | null
+  result?: Prisma.JsonNullableFilter<"RouterJob">
   processedAt?: Prisma.DateTimeNullableFilter<"RouterJob"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RouterJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RouterJob"> | Date | string
@@ -263,6 +267,7 @@ export type RouterJobOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  result?: Prisma.SortOrderInput | Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -280,6 +285,7 @@ export type RouterJobWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumJobStatusFilter<"RouterJob"> | $Enums.JobStatus
   attempts?: Prisma.IntFilter<"RouterJob"> | number
   errorMessage?: Prisma.StringNullableFilter<"RouterJob"> | string | null
+  result?: Prisma.JsonNullableFilter<"RouterJob">
   processedAt?: Prisma.DateTimeNullableFilter<"RouterJob"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RouterJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RouterJob"> | Date | string
@@ -294,6 +300,7 @@ export type RouterJobOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  result?: Prisma.SortOrderInput | Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -315,6 +322,7 @@ export type RouterJobScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumJobStatusWithAggregatesFilter<"RouterJob"> | $Enums.JobStatus
   attempts?: Prisma.IntWithAggregatesFilter<"RouterJob"> | number
   errorMessage?: Prisma.StringNullableWithAggregatesFilter<"RouterJob"> | string | null
+  result?: Prisma.JsonNullableWithAggregatesFilter<"RouterJob">
   processedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RouterJob"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RouterJob"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RouterJob"> | Date | string
@@ -327,6 +335,7 @@ export type RouterJobCreateInput = {
   status?: $Enums.JobStatus
   attempts?: number
   errorMessage?: string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -341,6 +350,7 @@ export type RouterJobUncheckedCreateInput = {
   status?: $Enums.JobStatus
   attempts?: number
   errorMessage?: string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -353,6 +363,7 @@ export type RouterJobUpdateInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -367,6 +378,7 @@ export type RouterJobUncheckedUpdateInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -380,6 +392,7 @@ export type RouterJobCreateManyInput = {
   status?: $Enums.JobStatus
   attempts?: number
   errorMessage?: string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -392,6 +405,7 @@ export type RouterJobUpdateManyMutationInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -405,6 +419,7 @@ export type RouterJobUncheckedUpdateManyInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -428,6 +443,7 @@ export type RouterJobCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   attempts?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
+  result?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -522,6 +538,7 @@ export type RouterJobCreateWithoutClientInput = {
   status?: $Enums.JobStatus
   attempts?: number
   errorMessage?: string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -534,6 +551,7 @@ export type RouterJobUncheckedCreateWithoutClientInput = {
   status?: $Enums.JobStatus
   attempts?: number
   errorMessage?: string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -576,6 +594,7 @@ export type RouterJobScalarWhereInput = {
   status?: Prisma.EnumJobStatusFilter<"RouterJob"> | $Enums.JobStatus
   attempts?: Prisma.IntFilter<"RouterJob"> | number
   errorMessage?: Prisma.StringNullableFilter<"RouterJob"> | string | null
+  result?: Prisma.JsonNullableFilter<"RouterJob">
   processedAt?: Prisma.DateTimeNullableFilter<"RouterJob"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RouterJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RouterJob"> | Date | string
@@ -588,6 +607,7 @@ export type RouterJobCreateManyClientInput = {
   status?: $Enums.JobStatus
   attempts?: number
   errorMessage?: string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -600,6 +620,7 @@ export type RouterJobUpdateWithoutClientInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -612,6 +633,7 @@ export type RouterJobUncheckedUpdateWithoutClientInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -624,6 +646,7 @@ export type RouterJobUncheckedUpdateManyWithoutClientInput = {
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   attempts?: Prisma.IntFieldUpdateOperationsInput | number
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  result?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -639,6 +662,7 @@ export type RouterJobSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   status?: boolean
   attempts?: boolean
   errorMessage?: boolean
+  result?: boolean
   processedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -653,6 +677,7 @@ export type RouterJobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   status?: boolean
   attempts?: boolean
   errorMessage?: boolean
+  result?: boolean
   processedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -667,6 +692,7 @@ export type RouterJobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   status?: boolean
   attempts?: boolean
   errorMessage?: boolean
+  result?: boolean
   processedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -681,12 +707,13 @@ export type RouterJobSelectScalar = {
   status?: boolean
   attempts?: boolean
   errorMessage?: boolean
+  result?: boolean
   processedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RouterJobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "action" | "payload" | "status" | "attempts" | "errorMessage" | "processedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["routerJob"]>
+export type RouterJobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "action" | "payload" | "status" | "attempts" | "errorMessage" | "result" | "processedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["routerJob"]>
 export type RouterJobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
 }
@@ -710,6 +737,7 @@ export type $RouterJobPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     status: $Enums.JobStatus
     attempts: number
     errorMessage: string | null
+    result: runtime.JsonValue | null
     processedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1144,6 +1172,7 @@ export interface RouterJobFieldRefs {
   readonly status: Prisma.FieldRef<"RouterJob", 'JobStatus'>
   readonly attempts: Prisma.FieldRef<"RouterJob", 'Int'>
   readonly errorMessage: Prisma.FieldRef<"RouterJob", 'String'>
+  readonly result: Prisma.FieldRef<"RouterJob", 'Json'>
   readonly processedAt: Prisma.FieldRef<"RouterJob", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"RouterJob", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RouterJob", 'DateTime'>

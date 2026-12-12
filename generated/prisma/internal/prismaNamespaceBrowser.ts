@@ -51,11 +51,16 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Organization: 'Organization',
+  TenantUser: 'TenantUser',
   Plan: 'Plan',
   Client: 'Client',
   Invoice: 'Invoice',
+  PaymentAttempt: 'PaymentAttempt',
   RouterJob: 'RouterJob',
-  WanStatus: 'WanStatus'
+  WanStatus: 'WanStatus',
+  AuditLog: 'AuditLog',
+  NotificationOutbox: 'NotificationOutbox'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -74,8 +79,34 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const OrganizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const TenantUserScalarFieldEnum = {
+  id: 'id',
+  username: 'username',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  isActive: 'isActive',
+  organizationId: 'organizationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TenantUserScalarFieldEnum = (typeof TenantUserScalarFieldEnum)[keyof typeof TenantUserScalarFieldEnum]
+
+
 export const PlanScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
   name: 'name',
   downloadMbps: 'downloadMbps',
   uploadMbps: 'uploadMbps',
@@ -90,9 +121,11 @@ export type PlanScalarFieldEnum = (typeof PlanScalarFieldEnum)[keyof typeof Plan
 
 export const ClientScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
   accountNumber: 'accountNumber',
   fullName: 'fullName',
   phone: 'phone',
+  email: 'email',
   telegramChatId: 'telegramChatId',
   address: 'address',
   pppoeUsername: 'pppoeUsername',
@@ -103,6 +136,14 @@ export const ClientScalarFieldEnum = {
   status: 'status',
   isOnline: 'isOnline',
   lastSeenAt: 'lastSeenAt',
+  rxMbps: 'rxMbps',
+  txMbps: 'txMbps',
+  totalRxMb: 'totalRxMb',
+  totalTxMb: 'totalTxMb',
+  usagePeriod: 'usagePeriod',
+  routerSessionId: 'routerSessionId',
+  routerIp: 'routerIp',
+  deletionRequestedAt: 'deletionRequestedAt',
   planId: 'planId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -113,6 +154,7 @@ export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof 
 
 export const InvoiceScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
   invoiceNumber: 'invoiceNumber',
   clientId: 'clientId',
   billingMonth: 'billingMonth',
@@ -132,6 +174,24 @@ export const InvoiceScalarFieldEnum = {
 export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
 
 
+export const PaymentAttemptScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  provider: 'provider',
+  publicTokenHash: 'publicTokenHash',
+  paymentUrl: 'paymentUrl',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentAttemptScalarFieldEnum = (typeof PaymentAttemptScalarFieldEnum)[keyof typeof PaymentAttemptScalarFieldEnum]
+
+
 export const RouterJobScalarFieldEnum = {
   id: 'id',
   clientId: 'clientId',
@@ -140,6 +200,7 @@ export const RouterJobScalarFieldEnum = {
   status: 'status',
   attempts: 'attempts',
   errorMessage: 'errorMessage',
+  result: 'result',
   processedAt: 'processedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -150,6 +211,7 @@ export type RouterJobScalarFieldEnum = (typeof RouterJobScalarFieldEnum)[keyof t
 
 export const WanStatusScalarFieldEnum = {
   id: 'id',
+  organizationId: 'organizationId',
   ispName: 'ispName',
   interface: 'interface',
   isUp: 'isUp',
@@ -160,6 +222,39 @@ export const WanStatusScalarFieldEnum = {
 } as const
 
 export type WanStatusScalarFieldEnum = (typeof WanStatusScalarFieldEnum)[keyof typeof WanStatusScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  actor: 'actor',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const NotificationOutboxScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  channel: 'channel',
+  recipient: 'recipient',
+  subject: 'subject',
+  message: 'message',
+  status: 'status',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  sentAt: 'sentAt',
+  nextAttemptAt: 'nextAttemptAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationOutboxScalarFieldEnum = (typeof NotificationOutboxScalarFieldEnum)[keyof typeof NotificationOutboxScalarFieldEnum]
 
 
 export const SortOrder = {

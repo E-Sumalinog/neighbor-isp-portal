@@ -29,18 +29,28 @@ export type AggregateClient = {
 export type ClientAvgAggregateOutputType = {
   billingDay: number | null
   gracePeriodDays: number | null
+  rxMbps: number | null
+  txMbps: number | null
+  totalRxMb: number | null
+  totalTxMb: number | null
 }
 
 export type ClientSumAggregateOutputType = {
   billingDay: number | null
   gracePeriodDays: number | null
+  rxMbps: number | null
+  txMbps: number | null
+  totalRxMb: number | null
+  totalTxMb: number | null
 }
 
 export type ClientMinAggregateOutputType = {
   id: string | null
+  organizationId: string | null
   accountNumber: string | null
   fullName: string | null
   phone: string | null
+  email: string | null
   telegramChatId: string | null
   address: string | null
   pppoeUsername: string | null
@@ -51,6 +61,14 @@ export type ClientMinAggregateOutputType = {
   status: $Enums.ClientStatus | null
   isOnline: boolean | null
   lastSeenAt: Date | null
+  rxMbps: number | null
+  txMbps: number | null
+  totalRxMb: number | null
+  totalTxMb: number | null
+  usagePeriod: string | null
+  routerSessionId: string | null
+  routerIp: string | null
+  deletionRequestedAt: Date | null
   planId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,9 +76,11 @@ export type ClientMinAggregateOutputType = {
 
 export type ClientMaxAggregateOutputType = {
   id: string | null
+  organizationId: string | null
   accountNumber: string | null
   fullName: string | null
   phone: string | null
+  email: string | null
   telegramChatId: string | null
   address: string | null
   pppoeUsername: string | null
@@ -71,6 +91,14 @@ export type ClientMaxAggregateOutputType = {
   status: $Enums.ClientStatus | null
   isOnline: boolean | null
   lastSeenAt: Date | null
+  rxMbps: number | null
+  txMbps: number | null
+  totalRxMb: number | null
+  totalTxMb: number | null
+  usagePeriod: string | null
+  routerSessionId: string | null
+  routerIp: string | null
+  deletionRequestedAt: Date | null
   planId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -78,9 +106,11 @@ export type ClientMaxAggregateOutputType = {
 
 export type ClientCountAggregateOutputType = {
   id: number
+  organizationId: number
   accountNumber: number
   fullName: number
   phone: number
+  email: number
   telegramChatId: number
   address: number
   pppoeUsername: number
@@ -91,6 +121,14 @@ export type ClientCountAggregateOutputType = {
   status: number
   isOnline: number
   lastSeenAt: number
+  rxMbps: number
+  txMbps: number
+  totalRxMb: number
+  totalTxMb: number
+  usagePeriod: number
+  routerSessionId: number
+  routerIp: number
+  deletionRequestedAt: number
   planId: number
   createdAt: number
   updatedAt: number
@@ -101,18 +139,28 @@ export type ClientCountAggregateOutputType = {
 export type ClientAvgAggregateInputType = {
   billingDay?: true
   gracePeriodDays?: true
+  rxMbps?: true
+  txMbps?: true
+  totalRxMb?: true
+  totalTxMb?: true
 }
 
 export type ClientSumAggregateInputType = {
   billingDay?: true
   gracePeriodDays?: true
+  rxMbps?: true
+  txMbps?: true
+  totalRxMb?: true
+  totalTxMb?: true
 }
 
 export type ClientMinAggregateInputType = {
   id?: true
+  organizationId?: true
   accountNumber?: true
   fullName?: true
   phone?: true
+  email?: true
   telegramChatId?: true
   address?: true
   pppoeUsername?: true
@@ -123,6 +171,14 @@ export type ClientMinAggregateInputType = {
   status?: true
   isOnline?: true
   lastSeenAt?: true
+  rxMbps?: true
+  txMbps?: true
+  totalRxMb?: true
+  totalTxMb?: true
+  usagePeriod?: true
+  routerSessionId?: true
+  routerIp?: true
+  deletionRequestedAt?: true
   planId?: true
   createdAt?: true
   updatedAt?: true
@@ -130,9 +186,11 @@ export type ClientMinAggregateInputType = {
 
 export type ClientMaxAggregateInputType = {
   id?: true
+  organizationId?: true
   accountNumber?: true
   fullName?: true
   phone?: true
+  email?: true
   telegramChatId?: true
   address?: true
   pppoeUsername?: true
@@ -143,6 +201,14 @@ export type ClientMaxAggregateInputType = {
   status?: true
   isOnline?: true
   lastSeenAt?: true
+  rxMbps?: true
+  txMbps?: true
+  totalRxMb?: true
+  totalTxMb?: true
+  usagePeriod?: true
+  routerSessionId?: true
+  routerIp?: true
+  deletionRequestedAt?: true
   planId?: true
   createdAt?: true
   updatedAt?: true
@@ -150,9 +216,11 @@ export type ClientMaxAggregateInputType = {
 
 export type ClientCountAggregateInputType = {
   id?: true
+  organizationId?: true
   accountNumber?: true
   fullName?: true
   phone?: true
+  email?: true
   telegramChatId?: true
   address?: true
   pppoeUsername?: true
@@ -163,6 +231,14 @@ export type ClientCountAggregateInputType = {
   status?: true
   isOnline?: true
   lastSeenAt?: true
+  rxMbps?: true
+  txMbps?: true
+  totalRxMb?: true
+  totalTxMb?: true
+  usagePeriod?: true
+  routerSessionId?: true
+  routerIp?: true
+  deletionRequestedAt?: true
   planId?: true
   createdAt?: true
   updatedAt?: true
@@ -257,9 +333,11 @@ export type ClientGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type ClientGroupByOutputType = {
   id: string
+  organizationId: string
   accountNumber: string
   fullName: string
   phone: string | null
+  email: string | null
   telegramChatId: string | null
   address: string | null
   pppoeUsername: string
@@ -270,6 +348,14 @@ export type ClientGroupByOutputType = {
   status: $Enums.ClientStatus
   isOnline: boolean
   lastSeenAt: Date | null
+  rxMbps: number
+  txMbps: number
+  totalRxMb: number
+  totalTxMb: number
+  usagePeriod: string | null
+  routerSessionId: string | null
+  routerIp: string | null
+  deletionRequestedAt: Date | null
   planId: string
   createdAt: Date
   updatedAt: Date
@@ -300,9 +386,11 @@ export type ClientWhereInput = {
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   id?: Prisma.StringFilter<"Client"> | string
+  organizationId?: Prisma.StringFilter<"Client"> | string
   accountNumber?: Prisma.StringFilter<"Client"> | string
   fullName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  email?: Prisma.StringNullableFilter<"Client"> | string | null
   telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
   address?: Prisma.StringNullableFilter<"Client"> | string | null
   pppoeUsername?: Prisma.StringFilter<"Client"> | string
@@ -313,9 +401,18 @@ export type ClientWhereInput = {
   status?: Prisma.EnumClientStatusFilter<"Client"> | $Enums.ClientStatus
   isOnline?: Prisma.BoolFilter<"Client"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  rxMbps?: Prisma.FloatFilter<"Client"> | number
+  txMbps?: Prisma.FloatFilter<"Client"> | number
+  totalRxMb?: Prisma.FloatFilter<"Client"> | number
+  totalTxMb?: Prisma.FloatFilter<"Client"> | number
+  usagePeriod?: Prisma.StringNullableFilter<"Client"> | string | null
+  routerSessionId?: Prisma.StringNullableFilter<"Client"> | string | null
+  routerIp?: Prisma.StringNullableFilter<"Client"> | string | null
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   planId?: Prisma.StringFilter<"Client"> | string
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   plan?: Prisma.XOR<Prisma.PlanScalarRelationFilter, Prisma.PlanWhereInput>
   invoices?: Prisma.InvoiceListRelationFilter
   routerJobs?: Prisma.RouterJobListRelationFilter
@@ -323,9 +420,11 @@ export type ClientWhereInput = {
 
 export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramChatId?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   pppoeUsername?: Prisma.SortOrder
@@ -336,9 +435,18 @@ export type ClientOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   isOnline?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
+  usagePeriod?: Prisma.SortOrderInput | Prisma.SortOrder
+  routerSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  routerIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   planId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  organization?: Prisma.OrganizationOrderByWithRelationInput
   plan?: Prisma.PlanOrderByWithRelationInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   routerJobs?: Prisma.RouterJobOrderByRelationAggregateInput
@@ -346,15 +454,20 @@ export type ClientOrderByWithRelationInput = {
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  accountNumber?: string
-  pppoeUsername?: string
+  organizationId_accountNumber?: Prisma.ClientOrganizationIdAccountNumberCompoundUniqueInput
+  organizationId_pppoeUsername?: Prisma.ClientOrganizationIdPppoeUsernameCompoundUniqueInput
+  organizationId_id?: Prisma.ClientOrganizationIdIdCompoundUniqueInput
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
+  organizationId?: Prisma.StringFilter<"Client"> | string
+  accountNumber?: Prisma.StringFilter<"Client"> | string
   fullName?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  email?: Prisma.StringNullableFilter<"Client"> | string | null
   telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
   address?: Prisma.StringNullableFilter<"Client"> | string | null
+  pppoeUsername?: Prisma.StringFilter<"Client"> | string
   pppoePassword?: Prisma.StringFilter<"Client"> | string
   routerMac?: Prisma.StringNullableFilter<"Client"> | string | null
   billingDay?: Prisma.IntFilter<"Client"> | number
@@ -362,19 +475,30 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumClientStatusFilter<"Client"> | $Enums.ClientStatus
   isOnline?: Prisma.BoolFilter<"Client"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  rxMbps?: Prisma.FloatFilter<"Client"> | number
+  txMbps?: Prisma.FloatFilter<"Client"> | number
+  totalRxMb?: Prisma.FloatFilter<"Client"> | number
+  totalTxMb?: Prisma.FloatFilter<"Client"> | number
+  usagePeriod?: Prisma.StringNullableFilter<"Client"> | string | null
+  routerSessionId?: Prisma.StringNullableFilter<"Client"> | string | null
+  routerIp?: Prisma.StringNullableFilter<"Client"> | string | null
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   planId?: Prisma.StringFilter<"Client"> | string
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   plan?: Prisma.XOR<Prisma.PlanScalarRelationFilter, Prisma.PlanWhereInput>
   invoices?: Prisma.InvoiceListRelationFilter
   routerJobs?: Prisma.RouterJobListRelationFilter
-}, "id" | "accountNumber" | "pppoeUsername">
+}, "id" | "organizationId_accountNumber" | "organizationId_pppoeUsername" | "organizationId_id">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramChatId?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   pppoeUsername?: Prisma.SortOrder
@@ -385,6 +509,14 @@ export type ClientOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   isOnline?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
+  usagePeriod?: Prisma.SortOrderInput | Prisma.SortOrder
+  routerSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  routerIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   planId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -400,9 +532,11 @@ export type ClientScalarWhereWithAggregatesInput = {
   OR?: Prisma.ClientScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ClientScalarWhereWithAggregatesInput | Prisma.ClientScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Client"> | string
+  organizationId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   accountNumber?: Prisma.StringWithAggregatesFilter<"Client"> | string
   fullName?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  email?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   telegramChatId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   pppoeUsername?: Prisma.StringWithAggregatesFilter<"Client"> | string
@@ -413,6 +547,14 @@ export type ClientScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumClientStatusWithAggregatesFilter<"Client"> | $Enums.ClientStatus
   isOnline?: Prisma.BoolWithAggregatesFilter<"Client"> | boolean
   lastSeenAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Client"> | Date | string | null
+  rxMbps?: Prisma.FloatWithAggregatesFilter<"Client"> | number
+  txMbps?: Prisma.FloatWithAggregatesFilter<"Client"> | number
+  totalRxMb?: Prisma.FloatWithAggregatesFilter<"Client"> | number
+  totalTxMb?: Prisma.FloatWithAggregatesFilter<"Client"> | number
+  usagePeriod?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  routerSessionId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  routerIp?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  deletionRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Client"> | Date | string | null
   planId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
@@ -423,6 +565,7 @@ export type ClientCreateInput = {
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -433,8 +576,17 @@ export type ClientCreateInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutClientsInput
   plan: Prisma.PlanCreateNestedOneWithoutClientsInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   routerJobs?: Prisma.RouterJobCreateNestedManyWithoutClientInput
@@ -442,9 +594,11 @@ export type ClientCreateInput = {
 
 export type ClientUncheckedCreateInput = {
   id?: string
+  organizationId: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -455,6 +609,14 @@ export type ClientUncheckedCreateInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   planId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -467,6 +629,7 @@ export type ClientUpdateInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -477,8 +640,17 @@ export type ClientUpdateInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutClientsNestedInput
   plan?: Prisma.PlanUpdateOneRequiredWithoutClientsNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   routerJobs?: Prisma.RouterJobUpdateManyWithoutClientNestedInput
@@ -486,9 +658,11 @@ export type ClientUpdateInput = {
 
 export type ClientUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -499,6 +673,14 @@ export type ClientUncheckedUpdateInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -508,9 +690,11 @@ export type ClientUncheckedUpdateInput = {
 
 export type ClientCreateManyInput = {
   id?: string
+  organizationId: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -521,6 +705,14 @@ export type ClientCreateManyInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   planId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -531,6 +723,7 @@ export type ClientUpdateManyMutationInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -541,15 +734,25 @@ export type ClientUpdateManyMutationInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -560,6 +763,14 @@ export type ClientUncheckedUpdateManyInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -575,11 +786,28 @@ export type ClientOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ClientOrganizationIdAccountNumberCompoundUniqueInput = {
+  organizationId: string
+  accountNumber: string
+}
+
+export type ClientOrganizationIdPppoeUsernameCompoundUniqueInput = {
+  organizationId: string
+  pppoeUsername: string
+}
+
+export type ClientOrganizationIdIdCompoundUniqueInput = {
+  organizationId: string
+  id: string
+}
+
 export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   telegramChatId?: Prisma.SortOrder
   address?: Prisma.SortOrder
   pppoeUsername?: Prisma.SortOrder
@@ -590,6 +818,14 @@ export type ClientCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   isOnline?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
+  usagePeriod?: Prisma.SortOrder
+  routerSessionId?: Prisma.SortOrder
+  routerIp?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -598,13 +834,19 @@ export type ClientCountOrderByAggregateInput = {
 export type ClientAvgOrderByAggregateInput = {
   billingDay?: Prisma.SortOrder
   gracePeriodDays?: Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
 }
 
 export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   telegramChatId?: Prisma.SortOrder
   address?: Prisma.SortOrder
   pppoeUsername?: Prisma.SortOrder
@@ -615,6 +857,14 @@ export type ClientMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   isOnline?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
+  usagePeriod?: Prisma.SortOrder
+  routerSessionId?: Prisma.SortOrder
+  routerIp?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -622,9 +872,11 @@ export type ClientMaxOrderByAggregateInput = {
 
 export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   accountNumber?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   telegramChatId?: Prisma.SortOrder
   address?: Prisma.SortOrder
   pppoeUsername?: Prisma.SortOrder
@@ -635,6 +887,14 @@ export type ClientMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   isOnline?: Prisma.SortOrder
   lastSeenAt?: Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
+  usagePeriod?: Prisma.SortOrder
+  routerSessionId?: Prisma.SortOrder
+  routerIp?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -643,11 +903,57 @@ export type ClientMinOrderByAggregateInput = {
 export type ClientSumOrderByAggregateInput = {
   billingDay?: Prisma.SortOrder
   gracePeriodDays?: Prisma.SortOrder
+  rxMbps?: Prisma.SortOrder
+  txMbps?: Prisma.SortOrder
+  totalRxMb?: Prisma.SortOrder
+  totalTxMb?: Prisma.SortOrder
 }
 
 export type ClientScalarRelationFilter = {
   is?: Prisma.ClientWhereInput
   isNot?: Prisma.ClientWhereInput
+}
+
+export type ClientCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutOrganizationInput, Prisma.ClientUncheckedCreateWithoutOrganizationInput> | Prisma.ClientCreateWithoutOrganizationInput[] | Prisma.ClientUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutOrganizationInput | Prisma.ClientCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.ClientCreateManyOrganizationInputEnvelope
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUncheckedCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutOrganizationInput, Prisma.ClientUncheckedCreateWithoutOrganizationInput> | Prisma.ClientCreateWithoutOrganizationInput[] | Prisma.ClientUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutOrganizationInput | Prisma.ClientCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.ClientCreateManyOrganizationInputEnvelope
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+}
+
+export type ClientUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutOrganizationInput, Prisma.ClientUncheckedCreateWithoutOrganizationInput> | Prisma.ClientCreateWithoutOrganizationInput[] | Prisma.ClientUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutOrganizationInput | Prisma.ClientCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.ClientUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.ClientCreateManyOrganizationInputEnvelope
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.ClientUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutOrganizationInput | Prisma.ClientUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+}
+
+export type ClientUncheckedUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutOrganizationInput, Prisma.ClientUncheckedCreateWithoutOrganizationInput> | Prisma.ClientCreateWithoutOrganizationInput[] | Prisma.ClientUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutOrganizationInput | Prisma.ClientCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.ClientUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.ClientCreateManyOrganizationInputEnvelope
+  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
+  update?: Prisma.ClientUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.ClientUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutOrganizationInput | Prisma.ClientUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
 }
 
 export type ClientCreateNestedManyWithoutPlanInput = {
@@ -700,12 +1006,16 @@ export type EnumClientStatusFieldUpdateOperationsInput = {
   set?: $Enums.ClientStatus
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type ClientCreateNestedOneWithoutInvoicesInput = {
@@ -736,11 +1046,12 @@ export type ClientUpdateOneRequiredWithoutRouterJobsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutRouterJobsInput, Prisma.ClientUpdateWithoutRouterJobsInput>, Prisma.ClientUncheckedUpdateWithoutRouterJobsInput>
 }
 
-export type ClientCreateWithoutPlanInput = {
+export type ClientCreateWithoutOrganizationInput = {
   id?: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -751,8 +1062,138 @@ export type ClientCreateWithoutPlanInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  plan: Prisma.PlanCreateNestedOneWithoutClientsInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
+  routerJobs?: Prisma.RouterJobCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutOrganizationInput = {
+  id?: string
+  accountNumber: string
+  fullName: string
+  phone?: string | null
+  email?: string | null
+  telegramChatId?: string | null
+  address?: string | null
+  pppoeUsername: string
+  pppoePassword: string
+  routerMac?: string | null
+  billingDay?: number
+  gracePeriodDays?: number
+  status?: $Enums.ClientStatus
+  isOnline?: boolean
+  lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
+  planId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
+  routerJobs?: Prisma.RouterJobUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutOrganizationInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutOrganizationInput, Prisma.ClientUncheckedCreateWithoutOrganizationInput>
+}
+
+export type ClientCreateManyOrganizationInputEnvelope = {
+  data: Prisma.ClientCreateManyOrganizationInput | Prisma.ClientCreateManyOrganizationInput[]
+  skipDuplicates?: boolean
+}
+
+export type ClientUpsertWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.ClientWhereUniqueInput
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutOrganizationInput, Prisma.ClientUncheckedUpdateWithoutOrganizationInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutOrganizationInput, Prisma.ClientUncheckedCreateWithoutOrganizationInput>
+}
+
+export type ClientUpdateWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.ClientWhereUniqueInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutOrganizationInput, Prisma.ClientUncheckedUpdateWithoutOrganizationInput>
+}
+
+export type ClientUpdateManyWithWhereWithoutOrganizationInput = {
+  where: Prisma.ClientScalarWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutOrganizationInput>
+}
+
+export type ClientScalarWhereInput = {
+  AND?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+  OR?: Prisma.ClientScalarWhereInput[]
+  NOT?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
+  id?: Prisma.StringFilter<"Client"> | string
+  organizationId?: Prisma.StringFilter<"Client"> | string
+  accountNumber?: Prisma.StringFilter<"Client"> | string
+  fullName?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  email?: Prisma.StringNullableFilter<"Client"> | string | null
+  telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
+  address?: Prisma.StringNullableFilter<"Client"> | string | null
+  pppoeUsername?: Prisma.StringFilter<"Client"> | string
+  pppoePassword?: Prisma.StringFilter<"Client"> | string
+  routerMac?: Prisma.StringNullableFilter<"Client"> | string | null
+  billingDay?: Prisma.IntFilter<"Client"> | number
+  gracePeriodDays?: Prisma.IntFilter<"Client"> | number
+  status?: Prisma.EnumClientStatusFilter<"Client"> | $Enums.ClientStatus
+  isOnline?: Prisma.BoolFilter<"Client"> | boolean
+  lastSeenAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  rxMbps?: Prisma.FloatFilter<"Client"> | number
+  txMbps?: Prisma.FloatFilter<"Client"> | number
+  totalRxMb?: Prisma.FloatFilter<"Client"> | number
+  totalTxMb?: Prisma.FloatFilter<"Client"> | number
+  usagePeriod?: Prisma.StringNullableFilter<"Client"> | string | null
+  routerSessionId?: Prisma.StringNullableFilter<"Client"> | string | null
+  routerIp?: Prisma.StringNullableFilter<"Client"> | string | null
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  planId?: Prisma.StringFilter<"Client"> | string
+  createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
+}
+
+export type ClientCreateWithoutPlanInput = {
+  id?: string
+  accountNumber: string
+  fullName: string
+  phone?: string | null
+  email?: string | null
+  telegramChatId?: string | null
+  address?: string | null
+  pppoeUsername: string
+  pppoePassword: string
+  routerMac?: string | null
+  billingDay?: number
+  gracePeriodDays?: number
+  status?: $Enums.ClientStatus
+  isOnline?: boolean
+  lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutClientsInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   routerJobs?: Prisma.RouterJobCreateNestedManyWithoutClientInput
 }
@@ -762,6 +1203,7 @@ export type ClientUncheckedCreateWithoutPlanInput = {
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -772,6 +1214,14 @@ export type ClientUncheckedCreateWithoutPlanInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
@@ -804,34 +1254,12 @@ export type ClientUpdateManyWithWhereWithoutPlanInput = {
   data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutPlanInput>
 }
 
-export type ClientScalarWhereInput = {
-  AND?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
-  OR?: Prisma.ClientScalarWhereInput[]
-  NOT?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
-  id?: Prisma.StringFilter<"Client"> | string
-  accountNumber?: Prisma.StringFilter<"Client"> | string
-  fullName?: Prisma.StringFilter<"Client"> | string
-  phone?: Prisma.StringNullableFilter<"Client"> | string | null
-  telegramChatId?: Prisma.StringNullableFilter<"Client"> | string | null
-  address?: Prisma.StringNullableFilter<"Client"> | string | null
-  pppoeUsername?: Prisma.StringFilter<"Client"> | string
-  pppoePassword?: Prisma.StringFilter<"Client"> | string
-  routerMac?: Prisma.StringNullableFilter<"Client"> | string | null
-  billingDay?: Prisma.IntFilter<"Client"> | number
-  gracePeriodDays?: Prisma.IntFilter<"Client"> | number
-  status?: Prisma.EnumClientStatusFilter<"Client"> | $Enums.ClientStatus
-  isOnline?: Prisma.BoolFilter<"Client"> | boolean
-  lastSeenAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
-  planId?: Prisma.StringFilter<"Client"> | string
-  createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
-}
-
 export type ClientCreateWithoutInvoicesInput = {
   id?: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -842,17 +1270,28 @@ export type ClientCreateWithoutInvoicesInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutClientsInput
   plan: Prisma.PlanCreateNestedOneWithoutClientsInput
   routerJobs?: Prisma.RouterJobCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutInvoicesInput = {
   id?: string
+  organizationId: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -863,6 +1302,14 @@ export type ClientUncheckedCreateWithoutInvoicesInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   planId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -890,6 +1337,7 @@ export type ClientUpdateWithoutInvoicesInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -900,17 +1348,28 @@ export type ClientUpdateWithoutInvoicesInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutClientsNestedInput
   plan?: Prisma.PlanUpdateOneRequiredWithoutClientsNestedInput
   routerJobs?: Prisma.RouterJobUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutInvoicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -921,6 +1380,14 @@ export type ClientUncheckedUpdateWithoutInvoicesInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -932,6 +1399,7 @@ export type ClientCreateWithoutRouterJobsInput = {
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -942,17 +1410,28 @@ export type ClientCreateWithoutRouterJobsInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutClientsInput
   plan: Prisma.PlanCreateNestedOneWithoutClientsInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutRouterJobsInput = {
   id?: string
+  organizationId: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -963,6 +1442,14 @@ export type ClientUncheckedCreateWithoutRouterJobsInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   planId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -990,6 +1477,7 @@ export type ClientUpdateWithoutRouterJobsInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1000,17 +1488,28 @@ export type ClientUpdateWithoutRouterJobsInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutClientsNestedInput
   plan?: Prisma.PlanUpdateOneRequiredWithoutClientsNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutRouterJobsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1021,17 +1520,26 @@ export type ClientUncheckedUpdateWithoutRouterJobsInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   planId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
 }
 
-export type ClientCreateManyPlanInput = {
+export type ClientCreateManyOrganizationInput = {
   id?: string
   accountNumber: string
   fullName: string
   phone?: string | null
+  email?: string | null
   telegramChatId?: string | null
   address?: string | null
   pppoeUsername: string
@@ -1042,6 +1550,134 @@ export type ClientCreateManyPlanInput = {
   status?: $Enums.ClientStatus
   isOnline?: boolean
   lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
+  planId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ClientUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
+  pppoePassword?: Prisma.StringFieldUpdateOperationsInput | string
+  routerMac?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingDay?: Prisma.IntFieldUpdateOperationsInput | number
+  gracePeriodDays?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+  isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plan?: Prisma.PlanUpdateOneRequiredWithoutClientsNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
+  routerJobs?: Prisma.RouterJobUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
+  pppoePassword?: Prisma.StringFieldUpdateOperationsInput | string
+  routerMac?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingDay?: Prisma.IntFieldUpdateOperationsInput | number
+  gracePeriodDays?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+  isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  planId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
+  routerJobs?: Prisma.RouterJobUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateManyWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
+  pppoePassword?: Prisma.StringFieldUpdateOperationsInput | string
+  routerMac?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingDay?: Prisma.IntFieldUpdateOperationsInput | number
+  gracePeriodDays?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+  isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  planId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ClientCreateManyPlanInput = {
+  id?: string
+  accountNumber: string
+  fullName: string
+  phone?: string | null
+  email?: string | null
+  telegramChatId?: string | null
+  address?: string | null
+  pppoeUsername: string
+  pppoePassword: string
+  routerMac?: string | null
+  billingDay?: number
+  gracePeriodDays?: number
+  status?: $Enums.ClientStatus
+  isOnline?: boolean
+  lastSeenAt?: Date | string | null
+  rxMbps?: number
+  txMbps?: number
+  totalRxMb?: number
+  totalTxMb?: number
+  usagePeriod?: string | null
+  routerSessionId?: string | null
+  routerIp?: string | null
+  deletionRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1051,6 +1687,7 @@ export type ClientUpdateWithoutPlanInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1061,8 +1698,17 @@ export type ClientUpdateWithoutPlanInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutClientsNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   routerJobs?: Prisma.RouterJobUpdateManyWithoutClientNestedInput
 }
@@ -1072,6 +1718,7 @@ export type ClientUncheckedUpdateWithoutPlanInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1082,6 +1729,14 @@ export type ClientUncheckedUpdateWithoutPlanInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
@@ -1093,6 +1748,7 @@ export type ClientUncheckedUpdateManyWithoutPlanInput = {
   accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pppoeUsername?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1103,6 +1759,14 @@ export type ClientUncheckedUpdateManyWithoutPlanInput = {
   status?: Prisma.EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rxMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  txMbps?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalRxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalTxMb?: Prisma.FloatFieldUpdateOperationsInput | number
+  usagePeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routerIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1149,9 +1813,11 @@ export type ClientCountOutputTypeCountRouterJobsArgs<ExtArgs extends runtime.Typ
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   accountNumber?: boolean
   fullName?: boolean
   phone?: boolean
+  email?: boolean
   telegramChatId?: boolean
   address?: boolean
   pppoeUsername?: boolean
@@ -1162,9 +1828,18 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   status?: boolean
   isOnline?: boolean
   lastSeenAt?: boolean
+  rxMbps?: boolean
+  txMbps?: boolean
+  totalRxMb?: boolean
+  totalTxMb?: boolean
+  usagePeriod?: boolean
+  routerSessionId?: boolean
+  routerIp?: boolean
+  deletionRequestedAt?: boolean
   planId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
   invoices?: boolean | Prisma.Client$invoicesArgs<ExtArgs>
   routerJobs?: boolean | Prisma.Client$routerJobsArgs<ExtArgs>
@@ -1173,9 +1848,11 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 
 export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   accountNumber?: boolean
   fullName?: boolean
   phone?: boolean
+  email?: boolean
   telegramChatId?: boolean
   address?: boolean
   pppoeUsername?: boolean
@@ -1186,17 +1863,28 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   status?: boolean
   isOnline?: boolean
   lastSeenAt?: boolean
+  rxMbps?: boolean
+  txMbps?: boolean
+  totalRxMb?: boolean
+  totalTxMb?: boolean
+  usagePeriod?: boolean
+  routerSessionId?: boolean
+  routerIp?: boolean
+  deletionRequestedAt?: boolean
   planId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   accountNumber?: boolean
   fullName?: boolean
   phone?: boolean
+  email?: boolean
   telegramChatId?: boolean
   address?: boolean
   pppoeUsername?: boolean
@@ -1207,17 +1895,28 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   status?: boolean
   isOnline?: boolean
   lastSeenAt?: boolean
+  rxMbps?: boolean
+  txMbps?: boolean
+  totalRxMb?: boolean
+  totalTxMb?: boolean
+  usagePeriod?: boolean
+  routerSessionId?: boolean
+  routerIp?: boolean
+  deletionRequestedAt?: boolean
   planId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectScalar = {
   id?: boolean
+  organizationId?: boolean
   accountNumber?: boolean
   fullName?: boolean
   phone?: boolean
+  email?: boolean
   telegramChatId?: boolean
   address?: boolean
   pppoeUsername?: boolean
@@ -1228,37 +1927,51 @@ export type ClientSelectScalar = {
   status?: boolean
   isOnline?: boolean
   lastSeenAt?: boolean
+  rxMbps?: boolean
+  txMbps?: boolean
+  totalRxMb?: boolean
+  totalTxMb?: boolean
+  usagePeriod?: boolean
+  routerSessionId?: boolean
+  routerIp?: boolean
+  deletionRequestedAt?: boolean
   planId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountNumber" | "fullName" | "phone" | "telegramChatId" | "address" | "pppoeUsername" | "pppoePassword" | "routerMac" | "billingDay" | "gracePeriodDays" | "status" | "isOnline" | "lastSeenAt" | "planId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "accountNumber" | "fullName" | "phone" | "email" | "telegramChatId" | "address" | "pppoeUsername" | "pppoePassword" | "routerMac" | "billingDay" | "gracePeriodDays" | "status" | "isOnline" | "lastSeenAt" | "rxMbps" | "txMbps" | "totalRxMb" | "totalTxMb" | "usagePeriod" | "routerSessionId" | "routerIp" | "deletionRequestedAt" | "planId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
   invoices?: boolean | Prisma.Client$invoicesArgs<ExtArgs>
   routerJobs?: boolean | Prisma.Client$routerJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 
 export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Client"
   objects: {
+    organization: Prisma.$OrganizationPayload<ExtArgs>
     plan: Prisma.$PlanPayload<ExtArgs>
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     routerJobs: Prisma.$RouterJobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    organizationId: string
     accountNumber: string
     fullName: string
     phone: string | null
+    email: string | null
     telegramChatId: string | null
     address: string | null
     pppoeUsername: string
@@ -1269,6 +1982,14 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     status: $Enums.ClientStatus
     isOnline: boolean
     lastSeenAt: Date | null
+    rxMbps: number
+    txMbps: number
+    totalRxMb: number
+    totalTxMb: number
+    usagePeriod: string | null
+    routerSessionId: string | null
+    routerIp: string | null
+    deletionRequestedAt: Date | null
     planId: string
     createdAt: Date
     updatedAt: Date
@@ -1666,6 +2387,7 @@ readonly fields: ClientFieldRefs;
  */
 export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   plan<T extends Prisma.PlanDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlanDefaultArgs<ExtArgs>>): Prisma.Prisma__PlanClient<runtime.Types.Result.GetResult<Prisma.$PlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   invoices<T extends Prisma.Client$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   routerJobs<T extends Prisma.Client$routerJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$routerJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RouterJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1699,9 +2421,11 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'String'>
+  readonly organizationId: Prisma.FieldRef<"Client", 'String'>
   readonly accountNumber: Prisma.FieldRef<"Client", 'String'>
   readonly fullName: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
+  readonly email: Prisma.FieldRef<"Client", 'String'>
   readonly telegramChatId: Prisma.FieldRef<"Client", 'String'>
   readonly address: Prisma.FieldRef<"Client", 'String'>
   readonly pppoeUsername: Prisma.FieldRef<"Client", 'String'>
@@ -1712,6 +2436,14 @@ export interface ClientFieldRefs {
   readonly status: Prisma.FieldRef<"Client", 'ClientStatus'>
   readonly isOnline: Prisma.FieldRef<"Client", 'Boolean'>
   readonly lastSeenAt: Prisma.FieldRef<"Client", 'DateTime'>
+  readonly rxMbps: Prisma.FieldRef<"Client", 'Float'>
+  readonly txMbps: Prisma.FieldRef<"Client", 'Float'>
+  readonly totalRxMb: Prisma.FieldRef<"Client", 'Float'>
+  readonly totalTxMb: Prisma.FieldRef<"Client", 'Float'>
+  readonly usagePeriod: Prisma.FieldRef<"Client", 'String'>
+  readonly routerSessionId: Prisma.FieldRef<"Client", 'String'>
+  readonly routerIp: Prisma.FieldRef<"Client", 'String'>
+  readonly deletionRequestedAt: Prisma.FieldRef<"Client", 'DateTime'>
   readonly planId: Prisma.FieldRef<"Client", 'String'>
   readonly createdAt: Prisma.FieldRef<"Client", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Client", 'DateTime'>

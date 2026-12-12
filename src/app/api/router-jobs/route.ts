@@ -1,23 +1,37 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { writeAuditLog } from "@/lib/audit";
+import { enqueueRouterJob } from "@/lib/router-jobs";
+import { organizationIdFromHeaders } from "@/lib/tenant";
 
 const ALLOWED_ACTIONS = [
+  "CREATE_SECRET",
   "PROVISION_PPPOE",
   "SUSPEND_CLIENT",
   "RESTORE_CLIENT",
   "UPDATE_SPEED",
+  "DELETE_SECRET",
 ] as const;
 
 export async function GET(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const url = new URL(request.url);
     const status = url.searchParams.get("status");
 
     const jobs = await prisma.routerJob.findMany({
       where:
         status && status !== "ALL"
-          ? { status: status as "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" }
-          : undefined,
+          ? {
+              status: status as
+                | "PENDING"
+                | "PROCESSING"
+                | "RUNNING"
+                | "COMPLETED"
+                | "FAILED",
+                client: { organizationId },
+            }
+          : { client: { organizationId } },
       include: {
         client: {
           select: {
@@ -40,7 +54,10 @@ export async function GET(request: Request) {
     });
 
     const pendingCount = await prisma.routerJob.count({
-      where: { status: { in: ["PENDING", "RUNNING"] } },
+      where: {
+        status: { in: ["PENDING", "PROCESSING", "RUNNING"] },
+        client: { organizationId },
+      },
     });
 
     return NextResponse.json({ jobs, pendingCount });
@@ -55,6 +72,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const body = await request.json();
     const { clientId, action } = body;
 
@@ -68,8 +86,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const client = await prisma.client.findUnique({
-      where: { id: clientId },
+    const client = await prisma.client.findFirst({
+      where: { id: clientId, organizationId },
       include: { plan: true },
     });
 
@@ -95,17 +113,18 @@ export async function POST(request: Request) {
         });
       }
 
-      return tx.routerJob.create({
-        data: {
-          clientId: client.id,
-          action,
-          payload: {
-            pppoeUsername: client.pppoeUsername,
-            routerProfile: client.plan.routerProfile,
-            manualTrigger: true,
-          },
-          status: "PENDING",
+      const queued = await enqueueRouterJob(tx, {
+        clientId: client.id,
+        action,
+        payload: {
+          pppoeUsername: client.pppoeUsername,
+          pppoePassword: client.pppoePassword,
+          routerProfile: client.plan.routerProfile,
+          manualTrigger: true,
         },
+      });
+      const job = await tx.routerJob.findUnique({
+        where: { id: queued.id },
         include: {
           client: {
             select: {
@@ -124,9 +143,29 @@ export async function POST(request: Request) {
           },
         },
       });
+      if (!job) {
+        throw new Error("Queued router job could not be loaded");
+      }
+
+      return { job, created: queued.created };
     });
 
-    return NextResponse.json({ job }, { status: 201 });
+    await writeAuditLog({
+      action: "ROUTER_JOB_QUEUED",
+      entityType: "RouterJob",
+      entityId: job.job.id,
+      organizationId,
+      details: {
+        clientId: client.id,
+        action,
+        created: job.created,
+      },
+    });
+
+    return NextResponse.json(
+      { job: job.job, created: job.created },
+      { status: job.created ? 201 : 200 }
+    );
   } catch (error) {
     console.error("POST /api/router-jobs error:", error);
     return NextResponse.json(
@@ -145,6 +184,38 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "jobId is required" }, { status: 400 });
     }
 
+    const organizationId = organizationIdFromHeaders(request.headers);
+    const failedJob = await prisma.routerJob.findFirst({
+      where: { id: jobId },
+      include: { client: { select: { organizationId: true } } },
+    });
+    if (!failedJob) {
+      return NextResponse.json({ error: "Router job not found" }, { status: 404 });
+    }
+    if (failedJob.client.organizationId !== organizationId) {
+      return NextResponse.json({ error: "Router job not found" }, { status: 404 });
+    }
+    if (failedJob.status !== "FAILED") {
+      return NextResponse.json(
+        { error: "Only failed router jobs can be retried" },
+        { status: 409 }
+      );
+    }
+
+    const activeJob = await prisma.routerJob.findFirst({
+      where: {
+        clientId: failedJob.clientId,
+        action: failedJob.action,
+        status: { in: ["PENDING", "PROCESSING", "RUNNING"] },
+      },
+    });
+    if (activeJob) {
+      return NextResponse.json(
+        { error: "An active job for this subscriber and action already exists" },
+        { status: 409 }
+      );
+    }
+
     const retried = await prisma.routerJob.update({
       where: { id: jobId },
       data: {
@@ -154,9 +225,27 @@ export async function PATCH(request: Request) {
       },
     });
 
+    await writeAuditLog({
+      action: "ROUTER_JOB_RETRIED",
+      entityType: "RouterJob",
+      entityId: jobId,
+      organizationId,
+    });
+
     return NextResponse.json({ job: retried });
   } catch (error) {
     console.error("PATCH /api/router-jobs error:", error);
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "P2002"
+    ) {
+      return NextResponse.json(
+        { error: "An active job for this subscriber and action already exists" },
+        { status: 409 }
+      );
+    }
     return NextResponse.json(
       { error: "Failed to retry router job" },
       { status: 500 }

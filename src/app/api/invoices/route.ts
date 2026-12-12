@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { writeAuditLog } from "@/lib/audit";
+import { organizationIdFromHeaders } from "@/lib/tenant";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const invoices = await prisma.invoice.findMany({
+      where: { organizationId: organizationIdFromHeaders(request.headers) },
       include: {
         client: {
           select: {
@@ -31,6 +34,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const body = await request.json();
     const { clientId, billingMonth, amount, dueDate, invoiceNumber } = body;
 
@@ -41,7 +45,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const client = await prisma.client.findUnique({ where: { id: clientId } });
+    const client = await prisma.client.findFirst({
+      where: { id: clientId, organizationId },
+    });
     if (!client) {
       return NextResponse.json(
         { error: "Subscriber not found" },
@@ -58,6 +64,7 @@ export async function POST(request: Request) {
 
     const invoice = await prisma.invoice.create({
       data: {
+        organizationId,
         invoiceNumber: generatedNumber,
         clientId,
         billingMonth: String(billingMonth).trim(),
@@ -75,6 +82,18 @@ export async function POST(request: Request) {
             status: true,
           },
         },
+      },
+    });
+
+    await writeAuditLog({
+      action: "INVOICE_CREATED",
+      entityType: "Invoice",
+      entityId: invoice.id,
+      organizationId,
+      details: {
+        invoiceNumber: invoice.invoiceNumber,
+        clientId,
+        billingMonth,
       },
     });
 

@@ -40,6 +40,7 @@ export type PlanSumAggregateOutputType = {
 
 export type PlanMinAggregateOutputType = {
   id: string | null
+  organizationId: string | null
   name: string | null
   downloadMbps: number | null
   uploadMbps: number | null
@@ -51,6 +52,7 @@ export type PlanMinAggregateOutputType = {
 
 export type PlanMaxAggregateOutputType = {
   id: string | null
+  organizationId: string | null
   name: string | null
   downloadMbps: number | null
   uploadMbps: number | null
@@ -62,6 +64,7 @@ export type PlanMaxAggregateOutputType = {
 
 export type PlanCountAggregateOutputType = {
   id: number
+  organizationId: number
   name: number
   downloadMbps: number
   uploadMbps: number
@@ -87,6 +90,7 @@ export type PlanSumAggregateInputType = {
 
 export type PlanMinAggregateInputType = {
   id?: true
+  organizationId?: true
   name?: true
   downloadMbps?: true
   uploadMbps?: true
@@ -98,6 +102,7 @@ export type PlanMinAggregateInputType = {
 
 export type PlanMaxAggregateInputType = {
   id?: true
+  organizationId?: true
   name?: true
   downloadMbps?: true
   uploadMbps?: true
@@ -109,6 +114,7 @@ export type PlanMaxAggregateInputType = {
 
 export type PlanCountAggregateInputType = {
   id?: true
+  organizationId?: true
   name?: true
   downloadMbps?: true
   uploadMbps?: true
@@ -207,6 +213,7 @@ export type PlanGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type PlanGroupByOutputType = {
   id: string
+  organizationId: string
   name: string
   downloadMbps: number
   uploadMbps: number
@@ -241,6 +248,7 @@ export type PlanWhereInput = {
   OR?: Prisma.PlanWhereInput[]
   NOT?: Prisma.PlanWhereInput | Prisma.PlanWhereInput[]
   id?: Prisma.StringFilter<"Plan"> | string
+  organizationId?: Prisma.StringFilter<"Plan"> | string
   name?: Prisma.StringFilter<"Plan"> | string
   downloadMbps?: Prisma.IntFilter<"Plan"> | number
   uploadMbps?: Prisma.IntFilter<"Plan"> | number
@@ -248,11 +256,13 @@ export type PlanWhereInput = {
   monthlyPrice?: Prisma.DecimalFilter<"Plan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   clients?: Prisma.ClientListRelationFilter
 }
 
 export type PlanOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   downloadMbps?: Prisma.SortOrder
   uploadMbps?: Prisma.SortOrder
@@ -260,14 +270,17 @@ export type PlanOrderByWithRelationInput = {
   monthlyPrice?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  organization?: Prisma.OrganizationOrderByWithRelationInput
   clients?: Prisma.ClientOrderByRelationAggregateInput
 }
 
 export type PlanWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  organizationId_id?: Prisma.PlanOrganizationIdIdCompoundUniqueInput
   AND?: Prisma.PlanWhereInput | Prisma.PlanWhereInput[]
   OR?: Prisma.PlanWhereInput[]
   NOT?: Prisma.PlanWhereInput | Prisma.PlanWhereInput[]
+  organizationId?: Prisma.StringFilter<"Plan"> | string
   name?: Prisma.StringFilter<"Plan"> | string
   downloadMbps?: Prisma.IntFilter<"Plan"> | number
   uploadMbps?: Prisma.IntFilter<"Plan"> | number
@@ -275,11 +288,13 @@ export type PlanWhereUniqueInput = Prisma.AtLeast<{
   monthlyPrice?: Prisma.DecimalFilter<"Plan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+  organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   clients?: Prisma.ClientListRelationFilter
-}, "id">
+}, "id" | "organizationId_id">
 
 export type PlanOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   downloadMbps?: Prisma.SortOrder
   uploadMbps?: Prisma.SortOrder
@@ -299,6 +314,7 @@ export type PlanScalarWhereWithAggregatesInput = {
   OR?: Prisma.PlanScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PlanScalarWhereWithAggregatesInput | Prisma.PlanScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Plan"> | string
+  organizationId?: Prisma.StringWithAggregatesFilter<"Plan"> | string
   name?: Prisma.StringWithAggregatesFilter<"Plan"> | string
   downloadMbps?: Prisma.IntWithAggregatesFilter<"Plan"> | number
   uploadMbps?: Prisma.IntWithAggregatesFilter<"Plan"> | number
@@ -317,11 +333,13 @@ export type PlanCreateInput = {
   monthlyPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPlansInput
   clients?: Prisma.ClientCreateNestedManyWithoutPlanInput
 }
 
 export type PlanUncheckedCreateInput = {
   id?: string
+  organizationId: string
   name: string
   downloadMbps: number
   uploadMbps: number
@@ -341,11 +359,13 @@ export type PlanUpdateInput = {
   monthlyPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPlansNestedInput
   clients?: Prisma.ClientUpdateManyWithoutPlanNestedInput
 }
 
 export type PlanUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   downloadMbps?: Prisma.IntFieldUpdateOperationsInput | number
   uploadMbps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -358,6 +378,7 @@ export type PlanUncheckedUpdateInput = {
 
 export type PlanCreateManyInput = {
   id?: string
+  organizationId: string
   name: string
   downloadMbps: number
   uploadMbps: number
@@ -380,6 +401,7 @@ export type PlanUpdateManyMutationInput = {
 
 export type PlanUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   downloadMbps?: Prisma.IntFieldUpdateOperationsInput | number
   uploadMbps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -389,8 +411,24 @@ export type PlanUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type PlanListRelationFilter = {
+  every?: Prisma.PlanWhereInput
+  some?: Prisma.PlanWhereInput
+  none?: Prisma.PlanWhereInput
+}
+
+export type PlanOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type PlanOrganizationIdIdCompoundUniqueInput = {
+  organizationId: string
+  id: string
+}
+
 export type PlanCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   downloadMbps?: Prisma.SortOrder
   uploadMbps?: Prisma.SortOrder
@@ -408,6 +446,7 @@ export type PlanAvgOrderByAggregateInput = {
 
 export type PlanMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   downloadMbps?: Prisma.SortOrder
   uploadMbps?: Prisma.SortOrder
@@ -419,6 +458,7 @@ export type PlanMaxOrderByAggregateInput = {
 
 export type PlanMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   downloadMbps?: Prisma.SortOrder
   uploadMbps?: Prisma.SortOrder
@@ -439,8 +479,46 @@ export type PlanScalarRelationFilter = {
   isNot?: Prisma.PlanWhereInput
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type PlanCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.PlanCreateWithoutOrganizationInput, Prisma.PlanUncheckedCreateWithoutOrganizationInput> | Prisma.PlanCreateWithoutOrganizationInput[] | Prisma.PlanUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.PlanCreateOrConnectWithoutOrganizationInput | Prisma.PlanCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.PlanCreateManyOrganizationInputEnvelope
+  connect?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+}
+
+export type PlanUncheckedCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.PlanCreateWithoutOrganizationInput, Prisma.PlanUncheckedCreateWithoutOrganizationInput> | Prisma.PlanCreateWithoutOrganizationInput[] | Prisma.PlanUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.PlanCreateOrConnectWithoutOrganizationInput | Prisma.PlanCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.PlanCreateManyOrganizationInputEnvelope
+  connect?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+}
+
+export type PlanUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.PlanCreateWithoutOrganizationInput, Prisma.PlanUncheckedCreateWithoutOrganizationInput> | Prisma.PlanCreateWithoutOrganizationInput[] | Prisma.PlanUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.PlanCreateOrConnectWithoutOrganizationInput | Prisma.PlanCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.PlanUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.PlanUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.PlanCreateManyOrganizationInputEnvelope
+  set?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  disconnect?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  delete?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  connect?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  update?: Prisma.PlanUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.PlanUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.PlanUpdateManyWithWhereWithoutOrganizationInput | Prisma.PlanUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.PlanScalarWhereInput | Prisma.PlanScalarWhereInput[]
+}
+
+export type PlanUncheckedUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.PlanCreateWithoutOrganizationInput, Prisma.PlanUncheckedCreateWithoutOrganizationInput> | Prisma.PlanCreateWithoutOrganizationInput[] | Prisma.PlanUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.PlanCreateOrConnectWithoutOrganizationInput | Prisma.PlanCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.PlanUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.PlanUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.PlanCreateManyOrganizationInputEnvelope
+  set?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  disconnect?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  delete?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  connect?: Prisma.PlanWhereUniqueInput | Prisma.PlanWhereUniqueInput[]
+  update?: Prisma.PlanUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.PlanUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.PlanUpdateManyWithWhereWithoutOrganizationInput | Prisma.PlanUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.PlanScalarWhereInput | Prisma.PlanScalarWhereInput[]
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -459,10 +537,6 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type PlanCreateNestedOneWithoutClientsInput = {
   create?: Prisma.XOR<Prisma.PlanCreateWithoutClientsInput, Prisma.PlanUncheckedCreateWithoutClientsInput>
   connectOrCreate?: Prisma.PlanCreateOrConnectWithoutClientsInput
@@ -477,6 +551,71 @@ export type PlanUpdateOneRequiredWithoutClientsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PlanUpdateToOneWithWhereWithoutClientsInput, Prisma.PlanUpdateWithoutClientsInput>, Prisma.PlanUncheckedUpdateWithoutClientsInput>
 }
 
+export type PlanCreateWithoutOrganizationInput = {
+  id?: string
+  name: string
+  downloadMbps: number
+  uploadMbps: number
+  routerProfile: string
+  monthlyPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clients?: Prisma.ClientCreateNestedManyWithoutPlanInput
+}
+
+export type PlanUncheckedCreateWithoutOrganizationInput = {
+  id?: string
+  name: string
+  downloadMbps: number
+  uploadMbps: number
+  routerProfile: string
+  monthlyPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutPlanInput
+}
+
+export type PlanCreateOrConnectWithoutOrganizationInput = {
+  where: Prisma.PlanWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlanCreateWithoutOrganizationInput, Prisma.PlanUncheckedCreateWithoutOrganizationInput>
+}
+
+export type PlanCreateManyOrganizationInputEnvelope = {
+  data: Prisma.PlanCreateManyOrganizationInput | Prisma.PlanCreateManyOrganizationInput[]
+  skipDuplicates?: boolean
+}
+
+export type PlanUpsertWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.PlanWhereUniqueInput
+  update: Prisma.XOR<Prisma.PlanUpdateWithoutOrganizationInput, Prisma.PlanUncheckedUpdateWithoutOrganizationInput>
+  create: Prisma.XOR<Prisma.PlanCreateWithoutOrganizationInput, Prisma.PlanUncheckedCreateWithoutOrganizationInput>
+}
+
+export type PlanUpdateWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.PlanWhereUniqueInput
+  data: Prisma.XOR<Prisma.PlanUpdateWithoutOrganizationInput, Prisma.PlanUncheckedUpdateWithoutOrganizationInput>
+}
+
+export type PlanUpdateManyWithWhereWithoutOrganizationInput = {
+  where: Prisma.PlanScalarWhereInput
+  data: Prisma.XOR<Prisma.PlanUpdateManyMutationInput, Prisma.PlanUncheckedUpdateManyWithoutOrganizationInput>
+}
+
+export type PlanScalarWhereInput = {
+  AND?: Prisma.PlanScalarWhereInput | Prisma.PlanScalarWhereInput[]
+  OR?: Prisma.PlanScalarWhereInput[]
+  NOT?: Prisma.PlanScalarWhereInput | Prisma.PlanScalarWhereInput[]
+  id?: Prisma.StringFilter<"Plan"> | string
+  organizationId?: Prisma.StringFilter<"Plan"> | string
+  name?: Prisma.StringFilter<"Plan"> | string
+  downloadMbps?: Prisma.IntFilter<"Plan"> | number
+  uploadMbps?: Prisma.IntFilter<"Plan"> | number
+  routerProfile?: Prisma.StringFilter<"Plan"> | string
+  monthlyPrice?: Prisma.DecimalFilter<"Plan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Plan"> | Date | string
+}
+
 export type PlanCreateWithoutClientsInput = {
   id?: string
   name: string
@@ -486,10 +625,12 @@ export type PlanCreateWithoutClientsInput = {
   monthlyPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPlansInput
 }
 
 export type PlanUncheckedCreateWithoutClientsInput = {
   id?: string
+  organizationId: string
   name: string
   downloadMbps: number
   uploadMbps: number
@@ -524,9 +665,57 @@ export type PlanUpdateWithoutClientsInput = {
   monthlyPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPlansNestedInput
 }
 
 export type PlanUncheckedUpdateWithoutClientsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  downloadMbps?: Prisma.IntFieldUpdateOperationsInput | number
+  uploadMbps?: Prisma.IntFieldUpdateOperationsInput | number
+  routerProfile?: Prisma.StringFieldUpdateOperationsInput | string
+  monthlyPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PlanCreateManyOrganizationInput = {
+  id?: string
+  name: string
+  downloadMbps: number
+  uploadMbps: number
+  routerProfile: string
+  monthlyPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PlanUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  downloadMbps?: Prisma.IntFieldUpdateOperationsInput | number
+  uploadMbps?: Prisma.IntFieldUpdateOperationsInput | number
+  routerProfile?: Prisma.StringFieldUpdateOperationsInput | string
+  monthlyPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUpdateManyWithoutPlanNestedInput
+}
+
+export type PlanUncheckedUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  downloadMbps?: Prisma.IntFieldUpdateOperationsInput | number
+  uploadMbps?: Prisma.IntFieldUpdateOperationsInput | number
+  routerProfile?: Prisma.StringFieldUpdateOperationsInput | string
+  monthlyPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutPlanNestedInput
+}
+
+export type PlanUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   downloadMbps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -570,6 +759,7 @@ export type PlanCountOutputTypeCountClientsArgs<ExtArgs extends runtime.Types.Ex
 
 export type PlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   name?: boolean
   downloadMbps?: boolean
   uploadMbps?: boolean
@@ -577,12 +767,14 @@ export type PlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   monthlyPrice?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clients?: boolean | Prisma.Plan$clientsArgs<ExtArgs>
   _count?: boolean | Prisma.PlanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plan"]>
 
 export type PlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   name?: boolean
   downloadMbps?: boolean
   uploadMbps?: boolean
@@ -590,10 +782,12 @@ export type PlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   monthlyPrice?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plan"]>
 
 export type PlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  organizationId?: boolean
   name?: boolean
   downloadMbps?: boolean
   uploadMbps?: boolean
@@ -601,10 +795,12 @@ export type PlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   monthlyPrice?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plan"]>
 
 export type PlanSelectScalar = {
   id?: boolean
+  organizationId?: boolean
   name?: boolean
   downloadMbps?: boolean
   uploadMbps?: boolean
@@ -614,21 +810,28 @@ export type PlanSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "downloadMbps" | "uploadMbps" | "routerProfile" | "monthlyPrice" | "createdAt" | "updatedAt", ExtArgs["result"]["plan"]>
+export type PlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "downloadMbps" | "uploadMbps" | "routerProfile" | "monthlyPrice" | "createdAt" | "updatedAt", ExtArgs["result"]["plan"]>
 export type PlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clients?: boolean | Prisma.Plan$clientsArgs<ExtArgs>
   _count?: boolean | Prisma.PlanCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type PlanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type PlanIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PlanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+}
+export type PlanIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+}
 
 export type $PlanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Plan"
   objects: {
+    organization: Prisma.$OrganizationPayload<ExtArgs>
     clients: Prisma.$ClientPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    organizationId: string
     name: string
     downloadMbps: number
     uploadMbps: number
@@ -1030,6 +1233,7 @@ readonly fields: PlanFieldRefs;
  */
 export interface Prisma__PlanClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   clients<T extends Prisma.Plan$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Plan$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1061,6 +1265,7 @@ export interface Prisma__PlanClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface PlanFieldRefs {
   readonly id: Prisma.FieldRef<"Plan", 'String'>
+  readonly organizationId: Prisma.FieldRef<"Plan", 'String'>
   readonly name: Prisma.FieldRef<"Plan", 'String'>
   readonly downloadMbps: Prisma.FieldRef<"Plan", 'Int'>
   readonly uploadMbps: Prisma.FieldRef<"Plan", 'Int'>
@@ -1322,6 +1527,10 @@ export type PlanCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.PlanCreateManyInput | Prisma.PlanCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlanIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1392,6 +1601,10 @@ export type PlanUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Plans to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlanIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

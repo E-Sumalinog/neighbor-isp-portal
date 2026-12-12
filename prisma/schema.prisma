@@ -23,73 +23,190 @@ enum InvoiceStatus {
 }
 
 enum JobAction {
+  CREATE_SECRET
   PROVISION_PPPOE
   SUSPEND_CLIENT
   RESTORE_CLIENT
   UPDATE_SPEED
+  DELETE_SECRET
 }
 
 enum JobStatus {
   PENDING
+  PROCESSING
   RUNNING
   COMPLETED
   FAILED
 }
 
+enum AuditAction {
+  SUBSCRIBER_CREATED
+  SUBSCRIBER_UPDATED
+  SUBSCRIBER_DELETED
+  INVOICE_CREATED
+  INVOICE_PAID
+  PAYMENT_LINK_CREATED
+  PLAN_CREATED
+  PLAN_UPDATED
+  PLAN_DELETED
+  ROUTER_JOB_QUEUED
+  ROUTER_JOB_RETRIED
+  BILLING_AUTOMATION_RUN
+  LOGIN
+  LOGOUT
+  ORGANIZATION_CREATED
+  TENANT_USER_CREATED
+}
+
+enum NotificationStatus {
+  PENDING
+  PROCESSING
+  SENT
+  FAILED
+}
+
+enum PaymentAttemptStatus {
+  CREATING
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum TenantRole {
+  ADMIN
+  VIEWER
+}
+
+model Organization {
+  id              String               @id @default(cuid())
+  name            String
+  slug            String               @unique
+  users           TenantUser[]
+  plans           Plan[]
+  clients         Client[]
+  invoices        Invoice[]
+  paymentAttempts PaymentAttempt[]
+  wanStatuses     WanStatus[]
+  auditLogs       AuditLog[]
+  notifications   NotificationOutbox[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+}
+
+model TenantUser {
+  id             String       @id @default(cuid())
+  username       String       @unique
+  passwordHash   String
+  role           TenantRole   @default(ADMIN)
+  isActive       Boolean      @default(true)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId])
+}
+
 model Plan {
-  id            String   @id @default(cuid())
-  name          String
-  downloadMbps  Int
-  uploadMbps    Int
-  routerProfile String
-  monthlyPrice  Decimal  @db.Decimal(10, 2)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  clients       Client[]
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  name           String
+  downloadMbps   Int
+  uploadMbps     Int
+  routerProfile  String
+  monthlyPrice   Decimal      @db.Decimal(10, 2)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  clients        Client[]
+
+  @@unique([organizationId, id])
+  @@index([organizationId])
 }
 
 model Client {
-  id              String       @id @default(cuid())
-  accountNumber   String       @unique
-  fullName        String
-  phone           String?
-  telegramChatId  String?
-  address         String?
-  pppoeUsername   String       @unique
-  pppoePassword   String
-  routerMac       String?
-  billingDay      Int          @default(1)
-  gracePeriodDays Int          @default(7)
-  status          ClientStatus @default(ACTIVE)
-  isOnline        Boolean      @default(false)
-  lastSeenAt      DateTime?
-  planId          String
-  plan            Plan         @relation(fields: [planId], references: [id])
-  invoices        Invoice[]
-  routerJobs      RouterJob[]
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  id                  String       @id @default(cuid())
+  organizationId      String
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  accountNumber       String
+  fullName            String
+  phone               String?
+  email               String?
+  telegramChatId      String?
+  address             String?
+  pppoeUsername       String
+  pppoePassword       String
+  routerMac           String?
+  billingDay          Int          @default(1)
+  gracePeriodDays     Int          @default(7)
+  status              ClientStatus @default(ACTIVE)
+  isOnline            Boolean      @default(false)
+  lastSeenAt          DateTime?
+  rxMbps              Float        @default(0)
+  txMbps              Float        @default(0)
+  totalRxMb           Float        @default(0)
+  totalTxMb           Float        @default(0)
+  usagePeriod         String?
+  routerSessionId     String?
+  routerIp            String?
+  deletionRequestedAt DateTime?
+  planId              String
+  plan                Plan         @relation(fields: [organizationId, planId], references: [organizationId, id])
+  invoices            Invoice[]
+  routerJobs          RouterJob[]
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@unique([organizationId, accountNumber])
+  @@unique([organizationId, pppoeUsername])
+  @@unique([organizationId, id])
+  @@index([organizationId])
 }
 
 model Invoice {
-  id               String        @id @default(cuid())
-  invoiceNumber    String        @unique
+  id               String           @id @default(cuid())
+  organizationId   String
+  organization     Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoiceNumber    String
   clientId         String
-  client           Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  client           Client           @relation(fields: [organizationId, clientId], references: [organizationId, id], onDelete: Cascade)
+  paymentAttempts  PaymentAttempt[]
   billingMonth     String
-  amount           Decimal       @db.Decimal(10, 2)
+  amount           Decimal          @db.Decimal(10, 2)
   dueDate          DateTime
-  status           InvoiceStatus @default(UNPAID)
-  reminder7dSent   Boolean       @default(false)
-  dueTodaySent     Boolean       @default(false)
-  cutoffNoticeSent Boolean       @default(false)
+  status           InvoiceStatus    @default(UNPAID)
+  reminder7dSent   Boolean          @default(false)
+  dueTodaySent     Boolean          @default(false)
+  cutoffNoticeSent Boolean          @default(false)
   paidAt           DateTime?
   paymentMethod    String?
   referenceNo      String?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
 
   @@unique([clientId, billingMonth])
+  @@unique([organizationId, invoiceNumber])
+  @@unique([organizationId, id])
+  @@index([organizationId, status])
+}
+
+model PaymentAttempt {
+  id              String               @id @default(cuid())
+  organizationId  String
+  organization    Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invoiceId       String
+  invoice         Invoice              @relation(fields: [organizationId, invoiceId], references: [organizationId, id], onDelete: Restrict)
+  provider        String               @default("GCASH_MANUAL")
+  publicTokenHash String?              @unique
+  paymentUrl      String?
+  amount          Decimal              @db.Decimal(10, 2)
+  currency        String               @default("PHP")
+  status          PaymentAttemptStatus @default(CREATING)
+  completedAt     DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([organizationId, invoiceId, status])
 }
 
 model RouterJob {
@@ -101,18 +218,59 @@ model RouterJob {
   status       JobStatus @default(PENDING)
   attempts     Int       @default(0)
   errorMessage String?
+  result       Json?
   processedAt  DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
 
 model WanStatus {
-  id        String   @id @default(cuid())
-  ispName   String   @unique
-  interface String
-  isUp      Boolean  @default(true)
-  latencyMs Int?
-  rxMbps    Float?
-  txMbps    Float?
-  checkedAt DateTime @default(now())
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  ispName        String
+  interface      String
+  isUp           Boolean      @default(true)
+  latencyMs      Int?
+  rxMbps         Float?
+  txMbps         Float?
+  checkedAt      DateTime     @default(now())
+
+  @@unique([organizationId, ispName])
+  @@unique([organizationId, interface])
+  @@index([organizationId])
+}
+
+model AuditLog {
+  id             String        @id @default(cuid())
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  action         AuditAction
+  entityType     String
+  entityId       String?
+  actor          String        @default("admin")
+  details        Json?
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId, createdAt])
+  @@index([entityType, entityId])
+}
+
+model NotificationOutbox {
+  id             String             @id @default(cuid())
+  organizationId String
+  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  channel        String
+  recipient      String?
+  subject        String
+  message        String
+  status         NotificationStatus @default(PENDING)
+  attempts       Int                @default(0)
+  lastError      String?
+  sentAt         DateTime?
+  nextAttemptAt  DateTime           @default(now())
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([organizationId, status, nextAttemptAt])
 }

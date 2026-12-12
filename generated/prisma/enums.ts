@@ -31,10 +31,12 @@ export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
 
 
 export const JobAction = {
+  CREATE_SECRET: 'CREATE_SECRET',
   PROVISION_PPPOE: 'PROVISION_PPPOE',
   SUSPEND_CLIENT: 'SUSPEND_CLIENT',
   RESTORE_CLIENT: 'RESTORE_CLIENT',
-  UPDATE_SPEED: 'UPDATE_SPEED'
+  UPDATE_SPEED: 'UPDATE_SPEED',
+  DELETE_SECRET: 'DELETE_SECRET'
 } as const
 
 export type JobAction = (typeof JobAction)[keyof typeof JobAction]
@@ -42,9 +44,60 @@ export type JobAction = (typeof JobAction)[keyof typeof JobAction]
 
 export const JobStatus = {
   PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
   RUNNING: 'RUNNING',
   COMPLETED: 'COMPLETED',
   FAILED: 'FAILED'
 } as const
 
 export type JobStatus = (typeof JobStatus)[keyof typeof JobStatus]
+
+
+export const AuditAction = {
+  SUBSCRIBER_CREATED: 'SUBSCRIBER_CREATED',
+  SUBSCRIBER_UPDATED: 'SUBSCRIBER_UPDATED',
+  SUBSCRIBER_DELETED: 'SUBSCRIBER_DELETED',
+  INVOICE_CREATED: 'INVOICE_CREATED',
+  INVOICE_PAID: 'INVOICE_PAID',
+  PAYMENT_LINK_CREATED: 'PAYMENT_LINK_CREATED',
+  PLAN_CREATED: 'PLAN_CREATED',
+  PLAN_UPDATED: 'PLAN_UPDATED',
+  PLAN_DELETED: 'PLAN_DELETED',
+  ROUTER_JOB_QUEUED: 'ROUTER_JOB_QUEUED',
+  ROUTER_JOB_RETRIED: 'ROUTER_JOB_RETRIED',
+  BILLING_AUTOMATION_RUN: 'BILLING_AUTOMATION_RUN',
+  LOGIN: 'LOGIN',
+  LOGOUT: 'LOGOUT',
+  ORGANIZATION_CREATED: 'ORGANIZATION_CREATED',
+  TENANT_USER_CREATED: 'TENANT_USER_CREATED'
+} as const
+
+export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
+
+
+export const NotificationStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SENT: 'SENT',
+  FAILED: 'FAILED'
+} as const
+
+export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus]
+
+
+export const PaymentAttemptStatus = {
+  CREATING: 'CREATING',
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type PaymentAttemptStatus = (typeof PaymentAttemptStatus)[keyof typeof PaymentAttemptStatus]
+
+
+export const TenantRole = {
+  ADMIN: 'ADMIN',
+  VIEWER: 'VIEWER'
+} as const
+
+export type TenantRole = (typeof TenantRole)[keyof typeof TenantRole]

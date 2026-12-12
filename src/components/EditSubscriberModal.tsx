@@ -8,9 +8,12 @@ export type EditableSubscriber = {
   accountNumber: string;
   fullName: string;
   phone: string | null;
+  email?: string | null;
+  telegramChatId?: string | null;
   address?: string | null;
   pppoeUsername: string;
   pppoePassword: string;
+  routerMac?: string | null;
   billingDay: number;
   gracePeriodDays: number;
   status: "ACTIVE" | "PAST_DUE" | "SUSPENDED" | "TERMINATED";
@@ -36,9 +39,12 @@ export function EditSubscriberModal({
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [telegramChatId, setTelegramChatId] = useState("");
   const [address, setAddress] = useState("");
   const [pppoeUsername, setPppoeUsername] = useState("");
   const [pppoePassword, setPppoePassword] = useState("");
+  const [routerMac, setRouterMac] = useState("");
   const [planId, setPlanId] = useState("");
   const [status, setStatus] = useState<EditableSubscriber["status"]>("ACTIVE");
   const [billingDay, setBillingDay] = useState("15");
@@ -46,16 +52,22 @@ export function EditSubscriberModal({
 
   useEffect(() => {
     if (!subscriber) return;
-    setFormError(null);
-    setFullName(subscriber.fullName);
-    setPhone(subscriber.phone ?? "");
-    setAddress(subscriber.address ?? "");
-    setPppoeUsername(subscriber.pppoeUsername);
-    setPppoePassword(subscriber.pppoePassword);
-    setPlanId(subscriber.plan.id);
-    setStatus(subscriber.status);
-    setBillingDay(String(subscriber.billingDay));
-    setGracePeriodDays(String(subscriber.gracePeriodDays));
+    const timeout = window.setTimeout(() => {
+      setFormError(null);
+      setFullName(subscriber.fullName);
+      setPhone(subscriber.phone ?? "");
+      setEmail(subscriber.email ?? "");
+      setTelegramChatId(subscriber.telegramChatId ?? "");
+      setAddress(subscriber.address ?? "");
+      setPppoeUsername(subscriber.pppoeUsername);
+      setPppoePassword(subscriber.pppoePassword);
+      setRouterMac(subscriber.routerMac ?? "");
+      setPlanId(subscriber.plan.id);
+      setStatus(subscriber.status);
+      setBillingDay(String(subscriber.billingDay));
+      setGracePeriodDays(String(subscriber.gracePeriodDays));
+    }, 0);
+    return () => window.clearTimeout(timeout);
   }, [subscriber]);
 
   if (!subscriber) return null;
@@ -78,9 +90,12 @@ export function EditSubscriberModal({
         body: JSON.stringify({
           fullName: fullName.trim(),
           phone: phone.trim() || null,
+          email: email.trim() || null,
+          telegramChatId: telegramChatId.trim() || null,
           address: address.trim() || null,
           pppoeUsername: pppoeUsername.trim(),
           pppoePassword: pppoePassword.trim(),
+          routerMac: routerMac.trim() || null,
           planId,
           status,
           billingDay: Number(billingDay) || 15,
@@ -163,6 +178,32 @@ export function EditSubscriberModal({
 
             <div>
               <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="subscriber@example.com"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Telegram Chat ID
+              </label>
+              <input
+                type="text"
+                value={telegramChatId}
+                onChange={(e) => setTelegramChatId(e.target.value)}
+                placeholder="Optional notification chat"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
                 PPPoE Username *
               </label>
               <input
@@ -183,6 +224,19 @@ export function EditSubscriberModal({
                 value={pppoePassword}
                 onChange={(e) => setPppoePassword(e.target.value)}
                 required
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Router MAC
+              </label>
+              <input
+                type="text"
+                value={routerMac}
+                onChange={(e) => setRouterMac(e.target.value)}
+                placeholder="Optional device identifier"
                 className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-blue-500"
               />
             </div>

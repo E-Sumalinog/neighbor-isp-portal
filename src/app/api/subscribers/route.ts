@@ -1,9 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { writeAuditLog } from "@/lib/audit";
+import { enqueueRouterJob } from "@/lib/router-jobs";
+import { organizationIdFromHeaders } from "@/lib/tenant";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const subscribers = await prisma.client.findMany({
+      where: { organizationId, deletionRequestedAt: null },
       include: {
         plan: true,
         invoices: {
@@ -25,11 +30,13 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const organizationId = organizationIdFromHeaders(request.headers);
     const body = await request.json();
     const {
       accountNumber,
       fullName,
       phone,
+      email,
       telegramChatId,
       address,
       pppoeUsername,
@@ -52,7 +59,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const plan = await prisma.plan.findUnique({ where: { id: planId } });
+    const plan = await prisma.plan.findFirst({
+      where: { id: planId, organizationId },
+    });
     if (!plan) {
       return NextResponse.json({ error: "Plan not found" }, { status: 404 });
     }
@@ -60,9 +69,11 @@ export async function POST(request: Request) {
     const result = await prisma.$transaction(async (tx) => {
       const client = await tx.client.create({
         data: {
+          organizationId,
           accountNumber,
           fullName,
           phone: phone ?? null,
+          email: email ?? null,
           telegramChatId: telegramChatId ?? null,
           address: address ?? null,
           pppoeUsername,
@@ -74,15 +85,13 @@ export async function POST(request: Request) {
         },
       });
 
-      await tx.routerJob.create({
-        data: {
-          clientId: client.id,
-          action: "PROVISION_PPPOE",
-          payload: {
-            pppoeUsername: client.pppoeUsername,
-            routerProfile: plan.routerProfile,
-          },
-          status: "PENDING",
+      await enqueueRouterJob(tx, {
+        clientId: client.id,
+        action: "CREATE_SECRET",
+        payload: {
+          pppoeUsername: client.pppoeUsername,
+          pppoePassword: client.pppoePassword,
+          routerProfile: plan.routerProfile,
         },
       });
 
@@ -96,6 +105,7 @@ export async function POST(request: Request) {
 
         invoice = await tx.invoice.create({
           data: {
+            organizationId,
             invoiceNumber: `INV-${cleanYm}-${suffix}`,
             clientId: client.id,
             billingMonth: String(billingMonth),
@@ -107,6 +117,18 @@ export async function POST(request: Request) {
       }
 
       return { client, invoice };
+    });
+
+    await writeAuditLog({
+      action: "SUBSCRIBER_CREATED",
+      entityType: "Client",
+      entityId: result.client.id,
+      organizationId,
+      details: {
+        accountNumber: result.client.accountNumber,
+        pppoeUsername: result.client.pppoeUsername,
+        planId: result.client.planId,
+      },
     });
 
     return NextResponse.json(result, { status: 201 });
