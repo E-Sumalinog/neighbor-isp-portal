@@ -10,6 +10,7 @@ import {
 } from "@/components/EditSubscriberModal";
 import { PaymentCsvReconciliation } from "@/components/PaymentCsvReconciliation";
 import { NotificationSetupPanel } from "@/components/NotificationSetupPanel";
+import { BillingReportsPanel } from "@/components/BillingReportsPanel";
 
 type InvoiceItem = {
   id: string;
@@ -1590,6 +1591,8 @@ export default function IspPortalPage() {
             </div>
           </div>
         )}
+
+        {section === "reports" && <BillingReportsPanel />}
 
         {section === "router" && (
           <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">

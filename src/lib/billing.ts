@@ -34,6 +34,16 @@ export function formatManilaDate(date: Date): string {
   }).format(date);
 }
 
+export function currentManilaBillingMonth(date = new Date()): string {
+  const parts = manilaDateParts.formatToParts(date);
+  const year = parts.find((part) => part.type === "year")?.value;
+  const month = parts.find((part) => part.type === "month")?.value;
+  if (!year || !month) {
+    throw new Error("Unable to determine the current billing month");
+  }
+  return `${year}-${month}`;
+}
+
 export function buildSevenDayPaymentReminderText(
   subscriberName: string,
   invoiceNumber: string,

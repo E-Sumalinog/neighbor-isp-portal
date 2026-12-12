@@ -7,6 +7,7 @@ export type NavSection =
   | "dashboard"
   | "subscribers"
   | "invoices"
+  | "reports"
   | "traffic"
   | "plans"
   | "router"
@@ -134,6 +135,7 @@ export function SidebarShell({
           label: "Invoices & Billing",
           badge: unpaidCount > 0 ? unpaidCount : undefined,
         },
+        { id: "reports", label: "Billing Reports" },
         { id: "traffic", label: "Live Traffic & WAN" },
       ],
     },
@@ -164,6 +166,10 @@ export function SidebarShell({
     invoices: {
       title: "Invoices & Billing",
       subtitle: "Track paid and unpaid cycles and settle balances",
+    },
+    reports: {
+      title: "Billing & Collection Reports",
+      subtitle: "Review billing-cycle collections and outstanding balances",
     },
     traffic: {
       title: "Live Traffic & WAN Status",

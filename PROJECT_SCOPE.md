@@ -11,6 +11,8 @@
 - Plans and MikroTik profile management with bandwidth and monthly price.
 - Invoice creation, billing-cycle generation, payment recording, overdue
   status, timed reminders, and manual suspension alerts after the grace period.
+- Billing-cycle reports for billed, collected, and open balances, six-cycle
+  collection trends, and current receivables aging.
 - Router job queue view with status filters, attempts, payload/error details,
   results, retry controls, and pending counts.
 - WAN health, PPPoE session presence, live rates, and cumulative usage.

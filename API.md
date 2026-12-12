@@ -38,6 +38,7 @@ The session cookie is issued by `POST /api/auth/login`.
 | DELETE | `/api/plans/:id` | Delete unused plan |
 | GET | `/api/invoices` | List invoices |
 | POST | `/api/invoices` | Create invoice |
+| GET | `/api/reports/billing?month=YYYY-MM` | Read tenant-scoped billing-cycle collections and receivables aging |
 | POST | `/api/invoices/:id/pay` | Record payment and restore suspended service |
 | POST | `/api/invoices/:id/online-payment` | Create or reuse a manual GCash instruction link |
 | GET | `/api/public-payments/gcash-qr/:token` | Display or download the receiver QR for a valid invoice link |
